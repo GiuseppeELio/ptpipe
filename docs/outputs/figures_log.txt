@@ -1,0 +1,14 @@
+sphere_R20: OK
+rod_AR4: OK
+dimer_g02_gap: OK
+vesicle_N12: OK
+jacs_patch_N19_g2: OK
+mim_s0: field2d written; I_inc = 2.0E7 W/m^2 (per 1 m out of plane)
+mim_s0: OK
+sphere_R20: OK
+rod_AR4: OK
+dimer_g02_gap: OK
+vesicle_N12: OK
+jacs_patch_N19_g2: OK
+mim_s0: field2d written; I_inc = 2.0E7 W/m^2 (per 1 m out of plane)
+mim_s0: OK

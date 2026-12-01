@@ -1,0 +1,22 @@
+cfg: {tag=dimer_g02_gap_cB, shape=cluster, cluster_file=clusters/dimer_g02.txt, lam_heat=530, pol_heat=1, n_m=1.33, k_med=0.6, rho_med=997, cp_med=4180, I_phys_Wcm2=1e5, R_th_factor=100, hgrad=1.5, lams=560,600,640, pols=1, h_np=8.000, h_surf=5.333, el_per_lambda=5.00, h_gap=1.067}
+N = 2 particles, R_ext = 41.00 nm, h_np = 8.00 nm
+gap ball 0: centre (0.00, 0.00, 0.00) nm, r = 10.49 nm, gap = 2.00 nm
+Gap refinement: 1 gaps <= 10.0 nm meshed with h_gap = 1.067 nm
+Domains: 9
+Selection sel_np: [5, 6, 8, 9]
+Selection sel_inner: [3, 4, 5, 6, 7, 8, 9]
+Selection sel_pml: [2]
+Selection sel_med_in: [3, 4, 7]
+Selection sel_sca: [13, 14, 15, 16, 43, 44, 50, 53]
+Selection sel_ext: [1, 2, 3, 4, 37, 38, 47, 56]
+Selection sel_gap: [6, 7, 8]
+Mesh elements: 135723
+lam 560.0 pol 1: sig_abs 5.8287e+03 sig_sca 5.0960e+02 nm^2 (13 s)
+lam 600.0 pol 1: sig_abs 1.8627e+04 sig_sca 6.3241e+03 nm^2 (13 s)
+lam 640.0 pol 1: sig_abs 2.5389e+03 sig_sca 1.7949e+03 nm^2 (13 s)
+check: int(Q_np)/int(emw.Qh) = 1.000000 (must be 1)
+check: particle volume FEM/analytic = 0.9999 (selection of the metal, must be ~1)
+diag intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2) = 0.809264
+diag intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2) = 0.809264
+check: heat source seen by the thermal study = 5.795074e-06 W (EM study: 5.795074e-06 W)
+END

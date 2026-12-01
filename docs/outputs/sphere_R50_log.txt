@@ -1,0 +1,36 @@
+cfg: {tag=sphere_R50, shape=sphere, R_np=50, lams=450:20:850, pols=1, lam_heat=550, pol_heat=1, n_m=1.33, k_med=0.6, rho_med=997, cp_med=4180, I_phys_Wcm2=1e5, el_per_lambda=8, R_th_factor=100}
+N = 1 particles, R_ext = 50.00 nm, h_np = 12.50 nm
+Domains: 5
+Selection sel_np: [5]
+Selection sel_inner: [3, 4, 5]
+Selection sel_pml: [2]
+Selection sel_med_in: [3, 4]
+Selection sel_sca: [13, 14, 15, 16, 27, 28, 34, 37]
+Selection sel_ext: [1, 2, 3, 4, 21, 22, 31, 40]
+Mesh elements: 229392
+lam 450.0 pol 1: sig_abs 1.6109e+04 sig_sca 7.7631e+03 nm^2 (17 s)
+lam 470.0 pol 1: sig_abs 1.6525e+04 sig_sca 7.1879e+03 nm^2 (17 s)
+lam 490.0 pol 1: sig_abs 1.7343e+04 sig_sca 7.7021e+03 nm^2 (16 s)
+lam 510.0 pol 1: sig_abs 1.8895e+04 sig_sca 1.0679e+04 nm^2 (16 s)
+lam 530.0 pol 1: sig_abs 2.0391e+04 sig_sca 1.8134e+04 nm^2 (17 s)
+lam 550.0 pol 1: sig_abs 2.0354e+04 sig_sca 3.1248e+04 nm^2 (17 s)
+lam 570.0 pol 1: sig_abs 1.7539e+04 sig_sca 4.3505e+04 nm^2 (16 s)
+lam 590.0 pol 1: sig_abs 1.1736e+04 sig_sca 4.3097e+04 nm^2 (17 s)
+lam 610.0 pol 1: sig_abs 6.7773e+03 sig_sca 3.3990e+04 nm^2 (18 s)
+lam 630.0 pol 1: sig_abs 3.9352e+03 sig_sca 2.5003e+04 nm^2 (19 s)
+lam 650.0 pol 1: sig_abs 2.4532e+03 sig_sca 1.8458e+04 nm^2 (18 s)
+lam 670.0 pol 1: sig_abs 1.6589e+03 sig_sca 1.3954e+04 nm^2 (18 s)
+lam 690.0 pol 1: sig_abs 1.2057e+03 sig_sca 1.0824e+04 nm^2 (19 s)
+lam 710.0 pol 1: sig_abs 9.2935e+02 sig_sca 8.5908e+03 nm^2 (18 s)
+lam 730.0 pol 1: sig_abs 7.5003e+02 sig_sca 6.9525e+03 nm^2 (18 s)
+lam 750.0 pol 1: sig_abs 6.2714e+02 sig_sca 5.7197e+03 nm^2 (18 s)
+lam 770.0 pol 1: sig_abs 5.3888e+02 sig_sca 4.7710e+03 nm^2 (18 s)
+lam 790.0 pol 1: sig_abs 4.7290e+02 sig_sca 4.0268e+03 nm^2 (18 s)
+lam 810.0 pol 1: sig_abs 4.2191e+02 sig_sca 3.4333e+03 nm^2 (18 s)
+lam 830.0 pol 1: sig_abs 3.8139e+02 sig_sca 2.9532e+03 nm^2 (19 s)
+lam 850.0 pol 1: sig_abs 3.4841e+02 sig_sca 2.5600e+03 nm^2 (19 s)
+check: int(Q_np)/int(emw.Qh) = 1.000000 (must be 1)
+diag intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2) = 1.039774
+diag intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2) = 1.039774
+check: heat source seen by the thermal study = 2.035383e-05 W (EM study: 2.035383e-05 W)
+END

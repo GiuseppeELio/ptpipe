@@ -1,0 +1,2 @@
+# one Au disk (R = 40 nm, 30 nm thick) at the centre of a 250 nm cell, z = centre height above the films
+disk 125 125 15 40 30

@@ -23,7 +23,7 @@ SCHEMA = {
         "R_np": ("float", 20, "sphere radius (nm)"),
         "a_rod": ("float", 40, "rod (prolate spheroid) semi-axis along x (nm)"),
         "b_rod": ("float", 10, "rod transverse semi-axis (nm)"),
-        "cluster_file": ("file", None, "comsol/clusters/<file>: x y z R (nm) per line (relative to comsol/)"),
+        "cluster_file": ("file", None, "comsol/clusters/<file>: x y z R (nm) per line, or x y z R h for a disk (cylinder along z) (relative to comsol/)"),
         "n_m": ("float", 1.33, "refractive index of the embedding medium"),
         "lams": ("lams", "450:10:700", "wavelengths (nm): a:step:b or a,b,c"),
         "pols": ("list", "1", "1: k||z E||x, 2: k||z E||y, 3: k||x E||z"),
@@ -50,6 +50,11 @@ SCHEMA = {
         "em_margin": ("float", 0.35, "distance between the integration sphere and the PML, in units of lam_max/n_m"),
         "pml_lambda": ("float", 0.4, "PML thickness in units of lam_max/n_m"),
         "R_th_factor": ("float", 100, "thermal domain radius / outer PML radius"),
+        "substrate_n": ("float", None, "substrate index: the half-space below z_s (Fresnel background field, normal incidence, pols 1-2)"),
+        "substrate_z": ("float", None, "z of the substrate surface (nm); default: lowest particle point - substrate_gap"),
+        "substrate_gap": ("float", 0.5, "distance between the lowest particle point and the substrate (nm), if substrate_z is not given"),
+        "k_sub": ("float", 1.38, "substrate thermal conductivity W/(m K) (default glass)"),
+        "rho_sub": ("float", 2203, "substrate density"), "cp_sub": ("float", 703, "substrate heat capacity"),
     },
     "PT_Multilayer": {
         "tag": ("str", None, "case name"),
@@ -61,6 +66,26 @@ SCHEMA = {
         "theta_deg": ("float", 0, "angle of incidence in the superstrate (deg)"),
         "pol": ("str", "s", "s | p"),
         "w_cell": ("float", 50, "unit-cell width (nm); keep << lambda for a uniform stack"),
+    },
+    "PT_Cell": {
+        "tag": ("str", None, "case name"),
+        "template": ("str", "PT_Cell", "PT_Cell"),
+        "px": ("float", 300, "cell period along x (nm); must be sub-diffractive"),
+        "py": ("float", None, "cell period along y (nm); default px"),
+        "n_sup": ("float", 1.0, "superstrate index (light comes from here, normal incidence)"),
+        "n_sub": ("float", 1.52, "substrate index"),
+        "layers": ("str", "", "uniform films on the substrate, top -> bottom, '<material>:<thickness nm>' (optional)"),
+        "inclusions": ("file", None, "comsol/cells/<file>: lines 'disk x y z R h' | 'sphere x y z R' | 'box x y z lx ly lz' (nm, z above the films)"),
+        "material": ("mat", "Au", "material of the inclusions"),
+        "lams": ("lams", "450:10:900", "wavelengths (nm)"),
+        "lam_heat": ("float", 532, "wavelength of the thermal run (nm)"),
+        "pol": ("str", "x", "x | y (normal incidence)"),
+        "I_phys_Wcm2": ("float", 1e3, "intensity of the thermal run (W/cm2)"),
+        "k_sup": ("float", 0.026, "superstrate k"), "k_sub": ("float", 1.38, "substrate k"), "k_incl": ("float", 314, "inclusion k"), "k_film": ("float", 1.38, "film k"),
+        "h_sub": ("float", None, "substrate slab in the model (nm), T = T0 at its bottom; default 0.6 lam_max/n_sub"),
+        "h_incl": ("float", 5, "mesh size in the inclusions (nm)"),
+        "el_per_lambda": ("float", 8, "elements per wavelength in the dielectrics"),
+        "hgrad": ("float", 1.4, "mesh growth rate"),
     },
     "PT_Device": {
         "tag": ("str", None, "case name"),
@@ -82,6 +107,10 @@ SCHEMA = {
 
 
 def template_of(cfg):
+    if cfg.get("template"):
+        return cfg["template"]
+    if "inclusions" in cfg or "px" in cfg:
+        return "PT_Cell"
     if "shape" in cfg or "cluster_file" in cfg:
         return "PT_Particle"
     if "layers" in cfg:
@@ -176,6 +205,8 @@ def check(case):
                 msgs.append(f"ERROR cluster file not found: {f}")
             else:
                 P = np.loadtxt(f, comments=("#", "%"), ndmin=2)
+                if P.shape[1] > 4:
+                    msgs.append("INFO cluster of disks: gaps computed from the disk radii (in-plane distance)")
                 d = np.sqrt(((P[:, None, :3] - P[None, :, :3]) ** 2).sum(-1)); np.fill_diagonal(d, np.inf)
                 gap = (d - P[:, None, 3] - P[None, :, 3]).min() if len(P) > 1 else np.inf
                 if gap < 0:
@@ -213,6 +244,26 @@ def check(case):
             msgs.append("WARN w_cell is not << lambda: higher diffraction orders may open")
         if cfg.get("pol", "s") not in ("s", "p"):
             msgs.append("ERROR pol must be s or p")
+    if T == "PT_Particle" and "substrate_n" in cfg:
+        if any(int(float(p)) == 3 for p in cfg.get("pols", "1").split(",")) or int(float(cfg.get("pol_heat", 1))) == 3:
+            msgs.append("ERROR substrate: only normal incidence (pols 1, 2) is available")
+        msgs.append("INFO substrate: sigma_sca from the integration sphere is approximate (it crosses the interface); sigma_abs and temperatures are exact")
+    if T == "PT_Cell":
+        L = lams(cfg.get("lams", "450:10:900")); lh = float(cfg.get("lam_heat", 532))
+        lmin = min(L.min(), lh); px = float(cfg.get("px", 300)); py = float(cfg.get("py", px))
+        nmax = max(float(cfg.get("n_sup", 1.0)), float(cfg.get("n_sub", 1.52)))
+        if max(px, py) * nmax >= lmin:
+            msgs.append(f"ERROR period {max(px, py):.0f} nm x n = {max(px, py)*nmax:.0f} nm >= lambda_min = {lmin:.0f} nm: higher diffraction "
+                        "orders propagate and the zeroth-order ports do not absorb them; use a smaller period, longer wavelengths, "
+                        "or an isolated cluster on a substrate (PT_Particle with substrate_n) plus collective heating")
+        f = os.path.join(ROOT, "comsol", cfg.get("inclusions", ""))
+        if not os.path.exists(f):
+            msgs.append(f"ERROR inclusions file not found: {f}")
+        _check_material(cfg.get("material", "Au"), lmin, max(L.max(), lh), msgs, "material")
+        for i, t in enumerate([x for x in cfg.get("layers", "").split(",") if x.strip() and x.strip() != "none"]):
+            m, d = t.strip().rsplit(":", 1); _check_material(m, lmin, max(L.max(), lh), msgs, f"film {i}")
+        if cfg.get("pol", "x") not in ("x", "y"):
+            msgs.append("ERROR pol must be x or y")
     if T == "PT_Device":
         A = float(cfg.get("A_abs", 0))
         if not 0 < A <= 1:

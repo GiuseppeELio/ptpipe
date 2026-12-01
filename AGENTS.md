@@ -22,10 +22,13 @@ If a gate fails, report the failure and its probable cause, not the number.
 |---|---|
 | `comsol/PT_Particle.java` | particle level: sphere, rod (prolate spheroid), cluster from file; EM (scattered field, PML) + heat |
 | `comsol/PT_Multilayer.java` | planar stack / unit cell with Floquet + periodic ports: R, T, absorption per layer, q(z) |
+| `comsol/PT_Cell.java` | metasurface level: 3D periodic cell (sub-diffractive), resonators from `comsol/cells/*.txt` and films on a substrate; R, T, absorption, periodic heat |
 | `comsol/PT_Device.java` | device level: 2D axisymmetric substrate + absorbing stack, Gaussian beam on/off, losses, energy budget |
 | `comsol/configs/*.cfg` | one file per case (key = value); reference: `docs/CONFIGS.md` |
-| `comsol/clusters/*.txt` | particle coordinates `x y z R` (nm) |
+| `comsol/clusters/*.txt` | particle coordinates `x y z R` (nm); disks `x y z R h` |
+| `comsol/cells/*.txt` | inclusions of a PT_Cell unit cell (`disk`, `sphere`, `box`) |
 | `comsol/run_validation.sh` | compiles the templates and runs `comsol batch` for the listed cases |
+| `docs/outputs/` | text outputs of the COMSOL runs used in the paper (spectra, temperatures, particle-resolved values, logs) |
 | `materials/*.txt` | optical constants `lambda_nm n k` with source/reference in the header |
 | `ptpipe/` | independent Python references (`optics`, `thermal`, `bridge`), `case` (check/preview), `rii` (refractiveindex.info), `mesh` (resource-aware mesh planning) |
 | `validation/validate.py` | compares every COMSOL output with its reference -> `results/validation/summary.md` |
@@ -61,6 +64,13 @@ Wait for confirmation if the runs take longer than ~30 min or the assumptions ar
   sample (bulk vs thin film, wavelength range, temperature). Then
   `python -m ptpipe.rii fetch <shelf/book/nk/page> --range <min> <max>`. Use the written file as
   `material = nk:materials/<file>.txt`. Report the data set and its reference to the user.
+- Choosing among several data sets for the same material (e.g. TiO2 bulk, thin film, amorphous,
+  annealed): (i) match the form of the sample (bulk vs film, film thickness and deposition method if the
+  user gives them); (ii) the set must cover the whole wavelength range without extrapolation; (iii) prefer
+  measured data at room temperature over dispersion fits outside their range. When two or more sets remain
+  plausible, run the reference (Mie / TMM, seconds) with each of them and report the spread of the
+  quantities asked: if the spread exceeds the numerical tolerance (2 %), it is the dominant uncertainty and
+  must be stated together with the result (as in benchmarks B2 and B3).
 - Dielectric spacer with negligible loss: a real index is acceptable (`1.45`).
 - Thermal properties: physical values (see `ptpipe/materials.py: THERMAL`). **Never** use
   placeholders such as k = rho = cp = 1, for air or anything else.
@@ -75,6 +85,9 @@ Wait for confirmation if the runs take longer than ~30 min or the assumptions ar
 | planar stack, absorber, Fabry-Perot, Fano coating | PT_Multilayer | transfer matrix (exact): R, T within 0.01; int(Qh) vs 1-R-T within 0.01 |
 | device temperature, kinetics | PT_Device with `A_abs` from PT_Multilayer/TMM | finite-volume solver: dT(t) within 2 %; energy budget residual < 1 % |
 | particle monolayer heating a substrate | PT_Particle -> `A_abs = n_s * sigma_abs` -> PT_Device | check Baffou's zeta = p^2/(3 L R): if zeta < 1 heating is collective, use the device level, not the single-particle dT |
+| particle or cluster on a substrate (glass, oxide) | PT_Particle + `substrate_n` (`k_sub`, ...); disks: `x y z R h` lines in the cluster file | twin with an index- and conductivity-matched substrate (= Mie, exact); sphere centred on the interface: dT = P/(2 pi (k1+k2) R) (exact); real substrate: report the change from the free particle |
+| 2D-periodic metasurface (sub-diffractive lattice) on a substrate | PT_Cell (`px`, `py`, `inclusions = cells/*.txt`, optional films) | cell without inclusions vs TMM (exact); int(Qh) vs 1-R-T within 0.01; laterally averaged dT at z = 0 vs A I h_sub/k_sub within 2 % (exact for any pattern); the local excess dT_max - <dT> is what the cell adds to PT_Device |
+| periodic array with a period larger than lambda/n | not PT_Cell (diffraction orders): one cluster or unit on the substrate (PT_Particle) + collective heating of the array (superposition or PT_Device with `A_abs = n_s sigma_abs`) | as above; state that inter-unit optical coupling is neglected |
 
 **Chaining.** The optical level feeds the thermal level through one number (`A_abs`) or a profile (q(z)).
 Write the value you pass in the downstream case file, with a comment saying where it comes from.

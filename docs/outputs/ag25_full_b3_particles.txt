@@ -1,0 +1,2 @@
+% i x_nm y_nm z_nm R_nm sig_abs_i_nm2 dT_mean_K   (lambda = 650.0 nm, pol = 1)
+   0      0.000      0.000      0.000   25.000   3.180825e+01   1.686550e-02

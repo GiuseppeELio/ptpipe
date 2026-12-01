@@ -9,6 +9,7 @@ results/
 comsol/particle.cfg
 comsol/multilayer.cfg
 comsol/device.cfg
+comsol/cell.cfg
 # Python
 __pycache__/
 *.egg-info/

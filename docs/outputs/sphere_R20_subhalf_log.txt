@@ -1,0 +1,52 @@
+cfg: {tag=sphere_R20_subhalf, shape=sphere, R_np=20, lams=450:10:700, pols=1, lam_heat=530, pol_heat=1, n_m=1.33, k_med=0.6, rho_med=997, cp_med=4180, I_phys_Wcm2=1e5, el_per_lambda=8, R_th_factor=100, substrate_n=1.52, k_sub=1.38, rho_sub=2203, cp_sub=703, substrate_z=0}
+Substrate: n = 1.52 below z_s = 0.000 nm (lowest particle point -20.000 nm), k = 1.38 W/m/K
+Substrate: sigma_sca from the integration sphere is approximate (the sphere crosses the interface); sigma_abs and the temperatures are not affected
+N = 1 particles, R_ext = 20.00 nm, h_np = 5.00 nm
+Domains: 10
+Selection sel_sub: [1, 3, 5, 7]
+Selection sel_np: [9, 10]
+Selection sel_inner: [5, 6, 7, 8, 9, 10]
+Selection sel_pml: [3, 4]
+Selection sel_med_in: [5, 6, 7, 8]
+Selection sel_sca: [16, 17, 18, 19, 20, 32, 33, 39, 42]
+Selection sel_ext: [1, 2, 4, 5, 26, 27, 36, 45]
+Mesh elements: 178513
+solver sol1/s1/dDef: Direct
+solver sol1/s1/aDef: Advanced (active)
+solver sol1/s1/p1: Parametric (active)
+solver sol1/s1/fc1: FullyCoupled (active)
+solver sol1/s1/i1: Iterative (active)
+solver sol1: iterative i1 capped at 1000 iterations
+lam 450.0 pol 1: sig_abs 1.8247e+03 sig_sca 9.3439e+01 nm^2 (13 s)
+lam 460.0 pol 1: sig_abs 1.8371e+03 sig_sca 8.6872e+01 nm^2 (13 s)
+lam 470.0 pol 1: sig_abs 1.8878e+03 sig_sca 8.4040e+01 nm^2 (13 s)
+lam 480.0 pol 1: sig_abs 1.9915e+03 sig_sca 8.6463e+01 nm^2 (12 s)
+lam 490.0 pol 1: sig_abs 2.1696e+03 sig_sca 9.6650e+01 nm^2 (12 s)
+lam 500.0 pol 1: sig_abs 2.4549e+03 sig_sca 1.1913e+02 nm^2 (13 s)
+lam 510.0 pol 1: sig_abs 2.8943e+03 sig_sca 1.6243e+02 nm^2 (13 s)
+lam 520.0 pol 1: sig_abs 3.5392e+03 sig_sca 2.4196e+02 nm^2 (13 s)
+lam 530.0 pol 1: sig_abs 4.3667e+03 sig_sca 3.7737e+02 nm^2 (13 s)
+lam 540.0 pol 1: sig_abs 4.9979e+03 sig_sca 5.5478e+02 nm^2 (13 s)
+lam 550.0 pol 1: sig_abs 4.5962e+03 sig_sca 6.5380e+02 nm^2 (14 s)
+lam 560.0 pol 1: sig_abs 3.2363e+03 sig_sca 5.8278e+02 nm^2 (14 s)
+lam 570.0 pol 1: sig_abs 1.9783e+03 sig_sca 4.4432e+02 nm^2 (14 s)
+lam 580.0 pol 1: sig_abs 1.1901e+03 sig_sca 3.2743e+02 nm^2 (14 s)
+lam 590.0 pol 1: sig_abs 7.4291e+02 sig_sca 2.4523e+02 nm^2 (13 s)
+lam 600.0 pol 1: sig_abs 4.8723e+02 sig_sca 1.8914e+02 nm^2 (13 s)
+lam 610.0 pol 1: sig_abs 3.3533e+02 sig_sca 1.5018e+02 nm^2 (13 s)
+lam 620.0 pol 1: sig_abs 2.4103e+02 sig_sca 1.2227e+02 nm^2 (14 s)
+lam 630.0 pol 1: sig_abs 1.8003e+02 sig_sca 1.0165e+02 nm^2 (13 s)
+lam 640.0 pol 1: sig_abs 1.3907e+02 sig_sca 8.5970e+01 nm^2 (13 s)
+lam 650.0 pol 1: sig_abs 1.1064e+02 sig_sca 7.3749e+01 nm^2 (13 s)
+lam 660.0 pol 1: sig_abs 9.0334e+01 sig_sca 6.4017e+01 nm^2 (12 s)
+lam 670.0 pol 1: sig_abs 7.5439e+01 sig_sca 5.6125e+01 nm^2 (12 s)
+lam 680.0 pol 1: sig_abs 6.4256e+01 sig_sca 4.9623e+01 nm^2 (12 s)
+lam 690.0 pol 1: sig_abs 5.5679e+01 sig_sca 4.4194e+01 nm^2 (13 s)
+lam 700.0 pol 1: sig_abs 4.8972e+01 sig_sca 3.9607e+01 nm^2 (12 s)
+solver sol2: iterative i1 capped at 1000 iterations
+check: int(Q_np)/int(emw.Qh) = 1.000000 (must be 1)
+check: particle volume FEM/analytic = 1.0000 (selection of the metal, must be ~1)
+diag intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2) = 0.965707
+diag intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2) = 0.965707
+check: heat source seen by the thermal study = 4.366664e-06 W (EM study: 4.366664e-06 W)
+END

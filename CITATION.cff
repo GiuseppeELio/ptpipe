@@ -6,9 +6,9 @@ authors:
   - family-names: Lio
     given-names: Giuseppe Emanuele
     affiliation: "Department of Physics E. Fermi, University of Pisa"
-version: 1.0.1
-doi: 10.5281/zenodo.24466619
-date-released: 2026-11-23
+version: 1.1.0
+doi: 10.5281/zenodo.24466618
+date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/GiuseppeELio/ptpipe"
 keywords:

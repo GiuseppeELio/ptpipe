@@ -1,0 +1,167 @@
+cfg: {tag=cell_disks, template=PT_Cell, px=250, n_sup=1.0, n_sub=1.52, inclusions=cells/disk_R40_h30.txt, lams=450:10:900, lam_heat=532, pol=x, I_phys_Wcm2=1e3, h_incl=4}
+cell 250.0 x 250.0 nm, 0 films (0.0 nm), 1 inclusions, top of the inclusions 30.0 nm above the films
+Domains: 3
+Selection s_sub: [1]
+Selection s_sup: [2]
+Selection s_incl: [3]
+Selection s_films: []
+Selection f_top: [7]
+Selection f_bot: [3]
+Selection f_x0: [1, 4]
+Selection f_x1: [16, 17]
+Selection f_y0: [2, 5]
+Selection f_y1: [8, 9]
+Selection f_z0: [6, 12]
+port1 property PortName = 1
+port1 property PortExcitation = on
+port1 property Pin = P_in
+port1 property Thetap = 0
+port1 property Pdep = 1[W]
+port1 property SpecifyDepositedPower = 0
+port1 property PortSlit = 0
+port1 property SlitType = DomainBacked
+port1 property PortOrientation = ForwardPort
+port1 property TogglePowerFlowDirection = 0
+port1 property numericTEM = 0
+port1 property Zref = 50[ohm]
+port1 property Polarization = UserDefined
+port1 property LinearPol = TE
+port1 property CircularPol = lhcp
+port1 property InputType = E
+port1 property etaTM = 0
+port1 property Eampl = 1
+port1 property Hampl = t1x
+port1 property alpha_inc = 0
+port1 property alpha1_inc = 0
+port1 property alpha2_inc = 0
+port1 property PortType = Periodic
+port1 property PortModeNumber = 10
+port1 property CircularPortModeNumber = 11
+port1 property beta = ewfd.k
+port1 property E0 = 1
+port1 property H0 = t1x
+port1 property PortFreq = 1[GHz]
+port1 property LambdaPort = 0
+port1 property PortModeType = TE
+port1 property epsilonr = 1
+port1 property PortCoaxialModeType = TEM
+port1 property n_mat = FromAdjacentDomain
+port1 property n = 1
+port1 property DiffractionOrderSpecification = FromCurrentParameters
+port1 property fmax = 0
+port1 property IncludeInAutomaticDiffractionOrderCalculation = 1
+port1 property MaximumFrequency = FromStudy
+port1 property AddDiffractionOrders = 0
+port1 property HiddenAddDiffractionOrders = 0
+port1 property PortOffset = 0
+port1 property constraintType = symmetricConstraint
+port1 property weakConstraints = 0
+port1 property constraintMethod = nodal
+port1 property E_src = userdef
+port1 property E = 0
+port1 property H_src = userdef
+port1 property H = 0
+port1 property StudyStep = 0
+port1 property showPhysicsSymbols = 1
+port1 property pairContrib = fallback
+port2 property PortName = 2
+port2 property PortExcitation = off
+port2 property Pin = 1[W]
+port2 property Thetap = 0
+port2 property Pdep = 1[W]
+port2 property SpecifyDepositedPower = 0
+port2 property PortSlit = 0
+port2 property SlitType = DomainBacked
+port2 property PortOrientation = ForwardPort
+port2 property TogglePowerFlowDirection = 0
+port2 property numericTEM = 0
+port2 property Zref = 50[ohm]
+port2 property Polarization = UserDefined
+port2 property LinearPol = TE
+port2 property CircularPol = rhcp
+port2 property InputType = E
+port2 property etaTM = 0
+port2 property Eampl = 1
+port2 property Hampl = t1x
+port2 property alpha_inc = 0
+port2 property alpha1_inc = 0
+port2 property alpha2_inc = 0
+port2 property PortType = Periodic
+port2 property PortModeNumber = 10
+port2 property CircularPortModeNumber = 11
+port2 property beta = ewfd.k
+port2 property E0 = 1
+port2 property H0 = t1x
+port2 property PortFreq = 1[GHz]
+port2 property LambdaPort = 0
+port2 property PortModeType = TE
+port2 property epsilonr = 1
+port2 property PortCoaxialModeType = TEM
+port2 property n_mat = FromAdjacentDomain
+port2 property n = 1
+port2 property DiffractionOrderSpecification = FromCurrentParameters
+port2 property fmax = 0
+port2 property IncludeInAutomaticDiffractionOrderCalculation = 1
+port2 property MaximumFrequency = FromStudy
+port2 property AddDiffractionOrders = 0
+port2 property HiddenAddDiffractionOrders = 0
+port2 property PortOffset = 0
+port2 property constraintType = symmetricConstraint
+port2 property weakConstraints = 0
+port2 property constraintMethod = nodal
+port2 property E_src = userdef
+port2 property E = 0
+port2 property H_src = userdef
+port2 property H = 0
+port2 property StudyStep = 0
+port2 property showPhysicsSymbols = 1
+port2 property pairContrib = fallback
+Mesh elements: 89911
+lam 450.0: R 0.06106 T 0.83298 A_Q 0.10597 1-R-T 0.10597 (91 s)
+lam 460.0: R 0.06078 T 0.83737 A_Q 0.10185 1-R-T 0.10185 (90 s)
+lam 470.0: R 0.06090 T 0.84051 A_Q 0.09859 1-R-T 0.09859 (95 s)
+lam 480.0: R 0.06152 T 0.84188 A_Q 0.09660 1-R-T 0.09660 (87 s)
+lam 490.0: R 0.06273 T 0.84103 A_Q 0.09624 1-R-T 0.09624 (90 s)
+lam 500.0: R 0.06466 T 0.83743 A_Q 0.09791 1-R-T 0.09791 (92 s)
+lam 510.0: R 0.06748 T 0.83039 A_Q 0.10213 1-R-T 0.10213 (86 s)
+lam 520.0: R 0.07143 T 0.81895 A_Q 0.10962 1-R-T 0.10962 (90 s)
+lam 530.0: R 0.07671 T 0.80219 A_Q 0.12109 1-R-T 0.12109 (89 s)
+lam 540.0: R 0.08316 T 0.78110 A_Q 0.13575 1-R-T 0.13575 (89 s)
+lam 550.0: R 0.09150 T 0.75654 A_Q 0.15196 1-R-T 0.15196 (90 s)
+lam 560.0: R 0.10633 T 0.71763 A_Q 0.17604 1-R-T 0.17604 (91 s)
+lam 570.0: R 0.13406 T 0.64519 A_Q 0.22075 1-R-T 0.22075 (90 s)
+lam 580.0: R 0.18051 T 0.52510 A_Q 0.29439 1-R-T 0.29439 (87 s)
+lam 590.0: R 0.23525 T 0.39311 A_Q 0.37164 1-R-T 0.37164 (95 s)
+lam 600.0: R 0.23760 T 0.41330 A_Q 0.34910 1-R-T 0.34910 (87 s)
+lam 610.0: R 0.17681 T 0.59336 A_Q 0.22983 1-R-T 0.22983 (90 s)
+lam 620.0: R 0.12183 T 0.74462 A_Q 0.13354 1-R-T 0.13354 (89 s)
+lam 630.0: R 0.08942 T 0.83076 A_Q 0.07981 1-R-T 0.07981 (89 s)
+lam 640.0: R 0.07133 T 0.87775 A_Q 0.05092 1-R-T 0.05092 (89 s)
+lam 650.0: R 0.06085 T 0.90454 A_Q 0.03461 1-R-T 0.03461 (96 s)
+lam 660.0: R 0.05445 T 0.92071 A_Q 0.02484 1-R-T 0.02484 (94 s)
+lam 670.0: R 0.05035 T 0.93101 A_Q 0.01864 1-R-T 0.01864 (94 s)
+lam 680.0: R 0.04761 T 0.93787 A_Q 0.01452 1-R-T 0.01452 (89 s)
+lam 690.0: R 0.04572 T 0.94262 A_Q 0.01166 1-R-T 0.01166 (92 s)
+lam 700.0: R 0.04438 T 0.94601 A_Q 0.00961 1-R-T 0.00961 (84 s)
+lam 710.0: R 0.04341 T 0.94850 A_Q 0.00809 1-R-T 0.00809 (90 s)
+lam 720.0: R 0.04269 T 0.95037 A_Q 0.00694 1-R-T 0.00694 (91 s)
+lam 730.0: R 0.04215 T 0.95180 A_Q 0.00604 1-R-T 0.00604 (91 s)
+lam 740.0: R 0.04175 T 0.95292 A_Q 0.00533 1-R-T 0.00533 (96 s)
+lam 750.0: R 0.04144 T 0.95380 A_Q 0.00476 1-R-T 0.00476 (85 s)
+lam 760.0: R 0.04121 T 0.95450 A_Q 0.00429 1-R-T 0.00429 (90 s)
+lam 770.0: R 0.04103 T 0.95507 A_Q 0.00390 1-R-T 0.00390 (93 s)
+lam 780.0: R 0.04089 T 0.95554 A_Q 0.00357 1-R-T 0.00357 (98 s)
+lam 790.0: R 0.04079 T 0.95592 A_Q 0.00329 1-R-T 0.00329 (91 s)
+lam 800.0: R 0.04071 T 0.95624 A_Q 0.00305 1-R-T 0.00305 (89 s)
+lam 810.0: R 0.04066 T 0.95651 A_Q 0.00284 1-R-T 0.00284 (94 s)
+lam 820.0: R 0.04062 T 0.95673 A_Q 0.00265 1-R-T 0.00265 (82 s)
+lam 830.0: R 0.04059 T 0.95692 A_Q 0.00249 1-R-T 0.00249 (87 s)
+lam 840.0: R 0.04057 T 0.95708 A_Q 0.00235 1-R-T 0.00235 (91 s)
+lam 850.0: R 0.04057 T 0.95722 A_Q 0.00222 1-R-T 0.00222 (93 s)
+lam 860.0: R 0.04056 T 0.95734 A_Q 0.00210 1-R-T 0.00210 (92 s)
+lam 870.0: R 0.04057 T 0.95744 A_Q 0.00199 1-R-T 0.00199 (87 s)
+lam 880.0: R 0.04058 T 0.95752 A_Q 0.00190 1-R-T 0.00190 (89 s)
+lam 890.0: R 0.04059 T 0.95760 A_Q 0.00181 1-R-T 0.00181 (89 s)
+lam 900.0: R 0.04061 T 0.95766 A_Q 0.00173 1-R-T 0.00173 (89 s)
+check: <dT>(z=0) = 3.188118e-01 K, 1D exact A I h_sub/k_sub = 3.188118e-01 K (ratio 1.00000)
+END

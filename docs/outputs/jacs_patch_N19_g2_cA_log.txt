@@ -1,0 +1,19 @@
+cfg: {tag=jacs_patch_N19_g2_cA, shape=cluster, cluster_file=clusters/jacs_patch_N19_g2.txt, material=Au, n_m=1.343, lam_heat=600, pol_heat=1, I_phys_Wcm2=1e5, k_med=0.6, rho_med=997, cp_med=4180, R_th_factor=100, hgrad=1.4, lams=530,550,570, pols=1, h_np=1.950, h_surf=1.300, el_per_lambda=6.15}
+N = 19 particles, R_ext = 40.35 nm, h_np = 1.95 nm
+Domains: 23
+Selection sel_np: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+Selection sel_inner: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+Selection sel_pml: [2]
+Selection sel_med_in: [3, 4]
+Selection sel_sca: [13, 14, 15, 16, 107, 108, 112, 113]
+Selection sel_ext: [1, 2, 3, 4, 101, 102, 109, 116]
+Mesh elements: 266926
+lam 530.0 pol 1: sig_abs 2.2870e+03 sig_sca 7.0644e+01 nm^2 (26 s)
+lam 550.0 pol 1: sig_abs 3.3284e+03 sig_sca 1.5314e+02 nm^2 (28 s)
+lam 570.0 pol 1: sig_abs 2.4730e+03 sig_sca 1.7567e+02 nm^2 (28 s)
+check: int(Q_np)/int(emw.Qh) = 1.000000 (must be 1)
+check: particle volume FEM/analytic = 1.0000 (selection of the metal, must be ~1)
+diag intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2) = 2.226753
+diag intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2) = 2.226753
+check: heat source seen by the thermal study = 5.150938e-07 W (EM study: 5.150938e-07 W)
+END

@@ -1,0 +1,50 @@
+cfg: {tag=dimer_g02_gap, shape=cluster, cluster_file=clusters/dimer_g02.txt, lams=450:10:750, pols=1, lam_heat=530, pol_heat=1, n_m=1.33, k_med=0.6, rho_med=997, cp_med=4180, I_phys_Wcm2=1e5, R_th_factor=100, h_np=5.0, h_surf=3.333, el_per_lambda=8, hgrad=1.5, h_gap=0.667}
+N = 2 particles, R_ext = 41.00 nm, h_np = 5.00 nm
+gap ball 0: centre (0.00, 0.00, 0.00) nm, r = 10.49 nm, gap = 2.00 nm
+Gap refinement: 1 gaps <= 10.0 nm meshed with h_gap = 0.667 nm
+Domains: 9
+Selection sel_np: [5, 6, 8, 9]
+Selection sel_inner: [3, 4, 5, 6, 7, 8, 9]
+Selection sel_pml: [2]
+Selection sel_med_in: [3, 4, 7]
+Selection sel_sca: [13, 14, 15, 16, 43, 44, 50, 53]
+Selection sel_ext: [1, 2, 3, 4, 37, 38, 47, 56]
+Selection sel_gap: [6, 7, 8]
+Mesh elements: 512050
+lam 450.0 pol 1: sig_abs 3.8982e+03 sig_sca 3.0975e+02 nm^2 (113 s)
+lam 460.0 pol 1: sig_abs 3.8362e+03 sig_sca 2.8136e+02 nm^2 (107 s)
+lam 470.0 pol 1: sig_abs 3.8152e+03 sig_sca 2.6218e+02 nm^2 (125 s)
+lam 480.0 pol 1: sig_abs 3.8571e+03 sig_sca 2.5574e+02 nm^2 (98 s)
+lam 490.0 pol 1: sig_abs 3.9884e+03 sig_sca 2.6624e+02 nm^2 (125 s)
+lam 500.0 pol 1: sig_abs 4.2410e+03 sig_sca 2.9873e+02 nm^2 (108 s)
+lam 510.0 pol 1: sig_abs 4.6467e+03 sig_sca 3.5793e+02 nm^2 (100 s)
+lam 520.0 pol 1: sig_abs 5.2061e+03 sig_sca 4.4209e+02 nm^2 (97 s)
+lam 530.0 pol 1: sig_abs 5.7989e+03 sig_sca 5.2615e+02 nm^2 (88 s)
+lam 540.0 pol 1: sig_abs 6.0835e+03 sig_sca 5.4737e+02 nm^2 (147 s)
+lam 550.0 pol 1: sig_abs 5.8904e+03 sig_sca 4.9297e+02 nm^2 (117 s)
+lam 560.0 pol 1: sig_abs 5.8296e+03 sig_sca 5.1032e+02 nm^2 (130 s)
+lam 570.0 pol 1: sig_abs 6.6367e+03 sig_sca 7.8580e+02 nm^2 (119 s)
+lam 580.0 pol 1: sig_abs 8.9618e+03 sig_sca 1.5837e+03 nm^2 (103 s)
+lam 590.0 pol 1: sig_abs 1.3654e+04 sig_sca 3.4648e+03 nm^2 (118 s)
+lam 600.0 pol 1: sig_abs 1.8561e+04 sig_sca 6.3426e+03 nm^2 (127 s)
+lam 610.0 pol 1: sig_abs 1.4835e+04 sig_sca 6.4566e+03 nm^2 (129 s)
+lam 620.0 pol 1: sig_abs 8.0459e+03 sig_sca 4.2685e+03 nm^2 (126 s)
+lam 630.0 pol 1: sig_abs 4.3086e+03 sig_sca 2.6901e+03 nm^2 (121 s)
+lam 640.0 pol 1: sig_abs 2.5273e+03 sig_sca 1.8045e+03 nm^2 (127 s)
+lam 650.0 pol 1: sig_abs 1.6204e+03 sig_sca 1.2918e+03 nm^2 (108 s)
+lam 660.0 pol 1: sig_abs 1.1161e+03 sig_sca 9.7347e+02 nm^2 (121 s)
+lam 670.0 pol 1: sig_abs 8.1337e+02 sig_sca 7.6275e+02 nm^2 (132 s)
+lam 680.0 pol 1: sig_abs 6.1983e+02 sig_sca 6.1576e+02 nm^2 (111 s)
+lam 690.0 pol 1: sig_abs 4.8965e+02 sig_sca 5.0880e+02 nm^2 (101 s)
+lam 700.0 pol 1: sig_abs 3.9833e+02 sig_sca 4.2828e+02 nm^2 (113 s)
+lam 710.0 pol 1: sig_abs 3.3198e+02 sig_sca 3.6596e+02 nm^2 (105 s)
+lam 720.0 pol 1: sig_abs 2.8231e+02 sig_sca 3.1660e+02 nm^2 (120 s)
+lam 730.0 pol 1: sig_abs 2.4417e+02 sig_sca 2.7675e+02 nm^2 (114 s)
+lam 740.0 pol 1: sig_abs 2.1422e+02 sig_sca 2.4406e+02 nm^2 (105 s)
+lam 750.0 pol 1: sig_abs 1.9024e+02 sig_sca 2.1685e+02 nm^2 (120 s)
+check: int(Q_np)/int(emw.Qh) = 1.000000 (must be 1)
+check: particle volume FEM/analytic = 1.0000 (selection of the metal, must be ~1)
+diag intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2) = 0.810568
+diag intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2) = 0.810568
+check: heat source seen by the thermal study = 5.798889e-06 W (EM study: 5.798889e-06 W)
+END

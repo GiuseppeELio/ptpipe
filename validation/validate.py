@@ -24,7 +24,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
 from ptpipe.materials import eps_au_etchegoin, material_eps
 from ptpipe.optics import mie, spheroid_mlwa, mie_dipole_polarizability, cda, tmm_spectrum, tmm
-from ptpipe.thermal import AxiSolver, graded, dT_prolate_spheroid
+from ptpipe.thermal import AxiSolver, graded, dT_prolate_spheroid, dT_sphere_interface
 from ptpipe.bridge import gauss_I, smooth_rect
 
 RES = os.path.join(ROOT, "results")
@@ -85,12 +85,24 @@ def particle(case, cfg):
         if (sp[:, 1] == 1).any():
             sp = sp[sp[:, 1] == 1]
         lam = sp[:, 0]; e = material_eps(cfg.get("material", "Au"), ROOT)(lam)
+        sub = "substrate_n" in cfg
+        matched = sub and abs(float(cfg["substrate_n"]) - nm) < 1e-9 and abs(float(cfg.get("k_sub", 1.38)) - k) < 1e-9
         if shape == "sphere":
             R = float(cfg["R_np"]); ref = mie(lam, R, e, nm); lab = "Mie"
             dT_ref = P / (4 * np.pi * k * R * 1e-9) * (1 - R * 1e-9 / Rth)
             if "G_K" in cfg:   # interfacial (Kapitza) conductance: exact extra jump P/(4 pi R^2 G)
                 dT_ref += P / (4 * np.pi * (R * 1e-9) ** 2 * float(cfg["G_K"]))
             exact = True
+            if sub and not matched:
+                # a real substrate: Mie (free particle) is information only (substrate effect on the optics);
+                # the thermal reference is exact for a sphere centred on the interface, information otherwise
+                exact = False; lab = "Mie (no substrate)"
+                ks = float(cfg.get("k_sub", 1.38))
+                if abs(float(cfg.get("substrate_z", 1e9))) < 1e-9:
+                    dT_ref = dT_sphere_interface(P, R * 1e-9, k, ks, Rth); out["thermal_reference"] = "sphere centred on the interface (exact)"
+                else:
+                    out["thermal_reference"] = "homogeneous medium (information: the substrate changes the heat path)"
+                    out["dT_interface_estimate"] = float(dT_sphere_interface(P, R * 1e-9, k, ks, Rth))
         else:
             a, b = float(cfg["a_rod"]), float(cfg["b_rod"])
             ref = spheroid_mlwa(lam, a, b, e, nm, "long"); lab = "MLWA"
@@ -104,8 +116,9 @@ def particle(case, cfg):
                    reference_exact=exact)
         out["optics_pass"] = bool(max(e_abs, e_ext) <= TOL["optics_exact"]) if exact else None
         out["peak_height_ratio_abs"] = float(sp[:, 2].max() / ref[2].max())
+        th_exact = not (sub and not matched and "exact" not in out.get("thermal_reference", "exact"))
         out.update(dT_comsol=float(dTmax), dT_ref=float(dT_ref), err_dT=float(dTmax / dT_ref - 1),
-                   thermal_pass=bool(abs(dTmax / dT_ref - 1) <= TOL["thermal"]))
+                   thermal_pass=bool(abs(dTmax / dT_ref - 1) <= TOL["thermal"]) if th_exact else None)
         ax[1].bar([0, 1], [dTmax, dT_ref], color=[C[0], C[1]]); ax[1].set_xticks([0, 1], ["COMSOL", "analytic"])
         ax[1].set(ylabel=r"$\Delta T$ (K)", title=f"{lam_h:.0f} nm, {I_wcm2:.0e} W/cm$^2$: {100*(dTmax/dT_ref-1):+.2f} %")
     else:  # dimer / cluster
@@ -238,10 +251,44 @@ def device(case, cfg):
     return out
 
 
+def cell(case, cfg):
+    """PT_Cell: exact gates = energy closure (A from Qh vs 1 - R - T), TMM for a cell without inclusions,
+    and the 1D laterally averaged temperature A I h_sub / k_sub for any pattern."""
+    d = load(os.path.join(RES, f"{case}_RTA.txt")); th = load(os.path.join(RES, f"{case}_thermal.txt"))[0]
+    lam = d[:, 0]; out = dict(case=case, kind="cell")
+    close = float(np.max(abs(d[:, 3] - d[:, 4]))); out["err_A_vs_1-R-T"] = close
+    films = [t for t in cfg.get("layers", "").split(",") if t.strip() and t.strip() != "none"]
+    inc = os.path.join(ROOT, "comsol", cfg["inclusions"])
+    n_inc = len([l for l in open(inc) if l.strip() and not l.strip().startswith(("#", "%"))])
+    fig, ax = plt.subplots(1, 2, figsize=(7.4, 2.9))
+    ax[0].plot(lam, d[:, 1], "o", ms=3, color=C[0], label="COMSOL R"); ax[0].plot(lam, d[:, 2], "s", ms=3, color=C[1], label="COMSOL T")
+    ax[0].plot(lam, d[:, 3], "^", ms=3, color=C[2], label="COMSOL A")
+    if n_inc == 0:
+        ns, nb = float(cfg.get("n_sup", 1.0)), float(cfg.get("n_sub", 1.52))
+        mats = [material_eps(t.strip().rsplit(":", 1)[0], ROOT) for t in films]
+        dd = [float(t.strip().rsplit(":", 1)[1]) for t in films]
+        R, T = [], []
+        for L in lam:
+            o = tmm(L, [ns] + [np.sqrt(m(L)) for m in mats] + [nb], [np.inf] + dd + [np.inf]); R.append(o["R"]); T.append(o["T"])
+        R, T = np.array(R), np.array(T)
+        ax[0].plot(lam, R, color=C[0], label="TMM R"); ax[0].plot(lam, T, color=C[1], label="TMM T")
+        out.update(err_R=float(np.max(abs(d[:, 1] - R))), err_T=float(np.max(abs(d[:, 2] - T))), reference_exact=True)
+        out["optics_pass"] = bool(max(out["err_R"], out["err_T"], close) <= TOL["rt_abs"])
+    else:
+        out["optics_pass"] = bool(close <= TOL["rt_abs"]); out["reference_exact"] = "energy closure only (patterned cell)"
+    lam_h, I_wcm2, A, dT0, dT1d, dTinc, dTmax, hsub, ks = th
+    out.update(dT_mean_z0=float(dT0), dT_1D_exact=float(dT1d), err_dT=float(dT0 / dT1d - 1), dT_max=float(dTmax),
+               local_excess_K=float(dTmax - dT0), thermal_pass=bool(abs(dT0 / dT1d - 1) <= TOL["thermal"]))
+    ax[1].bar([0, 1, 2], [dT0, dT1d, dTmax], color=[C[0], C[1], C[2]]); ax[1].set_xticks([0, 1, 2], ["<dT>(0) FEM", "1D exact", "max"])
+    ax[0].set(xlabel="Wavelength (nm)", title=case); ax[0].legend(fontsize=6); ax[1].set(ylabel=r"$\Delta T$ (K)")
+    save(fig, case)
+    return out
+
+
 def kind_of(case):
     from ptpipe.case import template_of
     T = template_of(read_cfg(case))
-    return {"PT_Device": device, "PT_Multilayer": multilayer}.get(T, particle)
+    return {"PT_Device": device, "PT_Multilayer": multilayer, "PT_Cell": cell}.get(T, particle)
 
 
 if __name__ == "__main__":

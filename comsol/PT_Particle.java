@@ -7,6 +7,10 @@
  *   shape = cluster : spheres read from a text file (x y z R in nm, one particle per line)
  *
  * 1) Electromagnetic Waves, Frequency Domain, scattered-field formulation, spherical PML.
+ *    Optional planar substrate (substrate_n, substrate_z or substrate_gap, k_sub, rho_sub, cp_sub): the half-space
+ *    z < z_s is filled with the substrate and the background field is the exact Fresnel field of the bare interface
+ *    (normal incidence from the medium side, pol 1 or 2); the substrate also enters the thermal problem.
+ *    Cluster files may contain disks: lines 'x y z R h' (cylinder of radius R and height h, axis z, centred at z).
  *    sigma_abs = int(Qh)/I0 over the particles; sigma_sca = Poynting flux of the scattered
  *    field through an integration sphere (r_sca); sigma_ext = sum.
  *    pol = 1: k||z, E||x    pol = 2: k||z, E||y    pol = 3: k||x, E||z
@@ -87,17 +91,29 @@ public class PT_Particle {
       while ((s = br.readLine()) != null) {
         s = s.trim(); if (s.isEmpty() || s.startsWith("#") || s.startsWith("%")) continue;
         String[] t = s.split("[\\s,]+");
-        P.add(new double[]{Double.parseDouble(t[0]), Double.parseDouble(t[1]), Double.parseDouble(t[2]), Double.parseDouble(t[3])});
+        P.add(new double[]{Double.parseDouble(t[0]), Double.parseDouble(t[1]), Double.parseDouble(t[2]), Double.parseDouble(t[3]),
+                           t.length > 4 ? Double.parseDouble(t[4]) : 0});
       }
       br.close();
     } else if (shape.equals("rod")) {
-      P.add(new double[]{0, 0, 0, a_rod});
+      P.add(new double[]{0, 0, 0, a_rod, 0});
     } else {
-      P.add(new double[]{0, 0, 0, R_np});
+      P.add(new double[]{0, 0, 0, R_np, 0});
     }
     int N = P.size();
     double Rext = 0, Rmin = 1e9;
-    for (double[] p : P) { Rext = Math.max(Rext, Math.sqrt(p[0]*p[0] + p[1]*p[1] + p[2]*p[2]) + p[3]); Rmin = Math.min(Rmin, p[3]); }
+    for (double[] p : P) { double rb = p[4] > 0 ? Math.sqrt(p[3]*p[3] + p[4]*p[4]/4) : p[3];
+      Rext = Math.max(Rext, Math.sqrt(p[0]*p[0] + p[1]*p[1] + p[2]*p[2]) + rb); Rmin = Math.min(Rmin, p[4] > 0 ? Math.min(p[3], p[4] / 2) : p[3]); }
+    // ---- optional substrate (half-space z < z_s)
+    boolean sub = cfg.containsKey("substrate_n");
+    double zs = 0;
+    if (sub) {
+      double zlow = 1e9;
+      for (double[] p : P) zlow = Math.min(zlow, p[2] - (p[4] > 0 ? p[4] / 2 : (shape.equals("rod") ? b_rod : p[3])));
+      zs = cfg.containsKey("substrate_z") ? Double.parseDouble(cfg.get("substrate_z")) : zlow - Double.parseDouble(g(cfg, "substrate_gap", "0.5"));
+      log.printf(Locale.US, "Substrate: n = %s below z_s = %.3f nm (lowest particle point %.3f nm), k = %s W/m/K%n", cfg.get("substrate_n"), zs, zlow, g(cfg, "k_sub", "1.38"));
+      log.println("Substrate: sigma_sca from the integration sphere is approximate (the sphere crosses the interface); sigma_abs and the temperatures are not affected");
+    }
     double hNp = shape.equals("rod") ? b_rod / 4 : Rmin / 4;
     if (cfg.containsKey("h_np")) hNp = Double.parseDouble(cfg.get("h_np"));
     log.printf("N = %d particles, R_ext = %.2f nm, h_np = %.2f nm%n", N, Rext, hNp);
@@ -123,7 +139,7 @@ public class PT_Particle {
     model.param().set("r_pml", "r_EM + t_pml");
     model.param().set("R_th", g(cfg, "R_th_factor", "100") + "*r_pml", "Radius of the thermal domain (T = T0)");
     model.param().set("h_np", hNp + "[nm]", "Mesh size in the particles");
-    model.param().set("h_em", "lam_min/n_m/" + g(cfg, "el_per_lambda", "8"), "Mesh size in the medium");
+    model.param().set("h_em", "lam_min/" + (sub ? "max(" + g(cfg, "n_m", "1.33") + "," + cfg.get("substrate_n") + ")" : "n_m") + "/" + g(cfg, "el_per_lambda", "8"), "Mesh size in the medium (and substrate)");
     model.param().set("E0", "1[V/m]");
     model.param().set("I0", "0.5*n_m*c_const*epsilon0_const*E0^2", "Intensity of the computational field");
     model.param().set("I_phys", g(cfg, "I_phys_Wcm2", "1e5") + "[W/cm^2]", "Intensity used in the thermal problem");
@@ -140,6 +156,15 @@ public class PT_Particle {
     model.param().set("rho_np", g(cfg, "rho_np", "19300") + "[kg/m^3]");
     model.param().set("cp_np", g(cfg, "cp_np", "129") + "[J/(kg*K)]");
     model.param().set("T0", "293.15[K]");
+    model.param().set("n_s", g(cfg, "substrate_n", g(cfg, "n_m", "1.33")), "Substrate refractive index (= n_m without substrate)");
+    model.param().set("z_s", zs + "[nm]", "Substrate surface");
+    model.param().set("n_mx", "max(n_m, n_s)");
+    model.param().set("k_s", "2*pi*n_s/lam0");
+    model.param().set("rF", "(n_m - n_s)/(n_m + n_s)", "Fresnel reflection coefficient (E, normal incidence)");
+    model.param().set("tF", "2*n_m/(n_m + n_s)", "Fresnel transmission coefficient");
+    model.param().set("k_sub", g(cfg, "k_sub", "1.38") + "[W/(m*K)]", "Substrate thermal conductivity (default glass)");
+    model.param().set("rho_sub", g(cfg, "rho_sub", "2203") + "[kg/m^3]");
+    model.param().set("cp_sub", g(cfg, "cp_sub", "703") + "[J/(kg*K)]");
 
     String matSpec = g(cfg, "material", "Au");
     String epsNP = epsExpr(model, matSpec, lamMin, lamMax, log);
@@ -158,9 +183,16 @@ public class PT_Particle {
     } else {
       for (int k = 0; k < N; k++) {
         double[] p = P.get(k);
-        model.component("comp1").geom("geom1").create("p" + k, "Sphere");
-        model.component("comp1").geom("geom1").feature("p" + k).set("r", p[3] + "");
-        model.component("comp1").geom("geom1").feature("p" + k).set("pos", new String[]{p[0] + "", p[1] + "", p[2] + ""});
+        if (p[4] > 0) {   // disk: cylinder along z, centred at z
+          model.component("comp1").geom("geom1").create("p" + k, "Cylinder");
+          model.component("comp1").geom("geom1").feature("p" + k).set("r", p[3] + "");
+          model.component("comp1").geom("geom1").feature("p" + k).set("h", p[4] + "");
+          model.component("comp1").geom("geom1").feature("p" + k).set("pos", new String[]{p[0] + "", p[1] + "", (p[2] - p[4] / 2) + ""});
+        } else {
+          model.component("comp1").geom("geom1").create("p" + k, "Sphere");
+          model.component("comp1").geom("geom1").feature("p" + k).set("r", p[3] + "");
+          model.component("comp1").geom("geom1").feature("p" + k).set("pos", new String[]{p[0] + "", p[1] + "", p[2] + ""});
+        }
       }
     }
     // gap refinement: auxiliary spheres (same medium) around every narrow gap, meshed with h_gap
@@ -187,6 +219,15 @@ public class PT_Particle {
       }
       log.println("Gap refinement: " + gapBalls.size() + " gaps <= " + gref + " nm meshed with h_gap = " + cfg.get("h_gap") + " nm");
     }
+    if (sub) {   // half-space below z_s, clipped to the thermal sphere
+      double Rth = model.param().evaluate("R_th") * 1e9;
+      model.component("comp1").geom("geom1").create("blk_sub", "Block");
+      model.component("comp1").geom("geom1").feature("blk_sub").set("size", new String[]{(2.2 * Rth) + "", (2.2 * Rth) + "", (zs + 1.1 * Rth) + ""});
+      model.component("comp1").geom("geom1").feature("blk_sub").set("pos", new String[]{(-1.1 * Rth) + "", (-1.1 * Rth) + "", (-1.1 * Rth) + ""});
+      sph(model, "s_thc", "R_th");
+      model.component("comp1").geom("geom1").create("isub", "Intersection");
+      model.component("comp1").geom("geom1").feature("isub").selection("input").set(new String[]{"blk_sub", "s_thc"});
+    }
     model.component("comp1").geom("geom1").run("fin");
     log.println("Domains: " + model.component("comp1").geom("geom1").getNDomains());
 
@@ -194,7 +235,8 @@ public class PT_Particle {
     String[] pnames = new String[N];
     for (int k = 0; k < N; k++) {
       double[] p = P.get(k);
-      double rb = shape.equals("rod") ? a_rod * 1.02 : p[3] * (gapBalls.isEmpty() ? 1.02 : 1.002);
+      double rp = p[4] > 0 ? Math.sqrt(p[3]*p[3] + p[4]*p[4]/4) : p[3];
+      double rb = shape.equals("rod") ? a_rod * 1.02 : rp * (gapBalls.isEmpty() ? 1.02 : 1.002);
       ball(model, "sb" + k, 3, p[0], p[1], p[2], rb + "", "Particle " + k);
       pnames[k] = "sb" + k;
     }
@@ -213,10 +255,22 @@ public class PT_Particle {
     model.component("comp1").selection("sel_med_in").set("subtract", new String[]{"sel_np"});
     model.component("comp1").selection().create("sel_all3", "Explicit");
     model.component("comp1").selection("sel_all3").all();
+    model.component("comp1").selection().create("sel_subbox", "Box");
+    model.component("comp1").selection("sel_subbox").set("entitydim", 3);
+    for (String[] kv : new String[][]{{"xmin", "-1e12"}, {"xmax", "1e12"}, {"ymin", "-1e12"}, {"ymax", "1e12"}, {"zmin", "-1e12"},
+                                      {"zmax", sub ? (zs + 1e-3) + "" : "-1e12"}})
+      model.component("comp1").selection("sel_subbox").set(kv[0], kv[1]);
+    model.component("comp1").selection("sel_subbox").set("condition", "inside");
+    model.component("comp1").selection().create("sel_sub", "Difference");   // particles cut by the interface stay metal
+    model.component("comp1").selection("sel_sub").label("Substrate (empty without substrate)");
+    model.component("comp1").selection("sel_sub").set("entitydim", 3);
+    model.component("comp1").selection("sel_sub").set("add", new String[]{"sel_subbox"});
+    model.component("comp1").selection("sel_sub").set("subtract", new String[]{"sel_np"});
     model.component("comp1").selection().create("sel_med_all", "Difference");
     model.component("comp1").selection("sel_med_all").set("entitydim", 3);
     model.component("comp1").selection("sel_med_all").set("add", new String[]{"sel_all3"});
-    model.component("comp1").selection("sel_med_all").set("subtract", new String[]{"sel_np"});
+    model.component("comp1").selection("sel_med_all").set("subtract", new String[]{"sel_np", "sel_sub"});
+    if (sub) try { log.println("Selection sel_sub: " + Arrays.toString(model.component("comp1").selection("sel_sub").entities(3))); } catch (Exception e) { }
     ball(model, "sel_sca_out", 2, 0, 0, 0, "r_sca*1.001", "");
     ball(model, "sel_sca_in", 2, 0, 0, 0, "r_sca*0.999", "");
     model.component("comp1").selection().create("sel_sca", "Difference");
@@ -224,6 +278,15 @@ public class PT_Particle {
     model.component("comp1").selection("sel_sca").set("entitydim", 2);
     model.component("comp1").selection("sel_sca").set("add", new String[]{"sel_sca_out"});
     model.component("comp1").selection("sel_sca").set("subtract", new String[]{"sel_sca_in"});
+    if (sub) {   // the substrate plane inside the integration sphere is not part of it (it would add a spurious flux)
+      model.component("comp1").selection().create("sel_zs", "Box");
+      model.component("comp1").selection("sel_zs").set("entitydim", 2);
+      for (String[] kv : new String[][]{{"xmin", "-1e12"}, {"xmax", "1e12"}, {"ymin", "-1e12"}, {"ymax", "1e12"},
+                                        {"zmin", (zs - 1e-3) + ""}, {"zmax", (zs + 1e-3) + ""}})
+        model.component("comp1").selection("sel_zs").set(kv[0], kv[1]);
+      model.component("comp1").selection("sel_zs").set("condition", "inside");
+      model.component("comp1").selection("sel_sca").set("subtract", new String[]{"sel_sca_in", "sel_zs"});
+    }
     model.component("comp1").selection().create("sel_all", "Explicit");
     model.component("comp1").selection("sel_all").all();
     model.component("comp1").selection().create("sel_ext", "Adjacent");
@@ -239,9 +302,16 @@ public class PT_Particle {
 
     // ------------------------------------------------------------------ variables and operators
     model.component("comp1").variable().create("var_g");
-    model.component("comp1").variable("var_g").set("Ebx", "E0*ex_p*exp(-i*k_m*(kx_p*x + kz_p*z))");
-    model.component("comp1").variable("var_g").set("Eby", "E0*ey_p*exp(-i*k_m*(kx_p*x + kz_p*z))");
-    model.component("comp1").variable("var_g").set("Ebz", "E0*ez_p*exp(-i*k_m*(kx_p*x + kz_p*z))");
+    if (sub) {   // exact field of the bare interface: incident (-z) + reflected in the medium, transmitted in the substrate
+      String f = "if(z > z_s, exp(i*k_m*(z - z_s)) + rF*exp(-i*k_m*(z - z_s)), tF*exp(i*k_s*(z - z_s)))";
+      model.component("comp1").variable("var_g").set("Ebx", "E0*ex_p*" + f);
+      model.component("comp1").variable("var_g").set("Eby", "E0*ey_p*" + f);
+      model.component("comp1").variable("var_g").set("Ebz", "0");
+    } else {
+      model.component("comp1").variable("var_g").set("Ebx", "E0*ex_p*exp(-i*k_m*(kx_p*x + kz_p*z))");
+      model.component("comp1").variable("var_g").set("Eby", "E0*ey_p*exp(-i*k_m*(kx_p*x + kz_p*z))");
+      model.component("comp1").variable("var_g").set("Ebz", "E0*ez_p*exp(-i*k_m*(kx_p*x + kz_p*z))");
+    }
     model.component("comp1").variable("var_g").set("E2n", "abs(emw.Ex)^2 + abs(emw.Ey)^2 + abs(emw.Ez)^2");
     model.component("comp1").variable("var_g").set("sig_abs", "intop_np(emw.Qh)/I0");
     model.component("comp1").variable("var_g").set("sig_sca",
@@ -289,6 +359,17 @@ public class PT_Particle {
     model.component("comp1").material("mat_au").propertyGroup("def").set("density", "rho_np");
     model.component("comp1").material("mat_au").propertyGroup("def").set("heatcapacity", "cp_np");
 
+    if (sub) {
+      model.component("comp1").material().create("mat_sub", "Common");
+      model.component("comp1").material("mat_sub").label("Substrate");
+      model.component("comp1").material("mat_sub").selection().named("sel_sub");
+      iso(model, "mat_sub", "relpermittivity", "n_s^2");
+      iso(model, "mat_sub", "relpermeability", one9);
+      iso(model, "mat_sub", "electricconductivity", "0");
+      iso(model, "mat_sub", "thermalconductivity", "k_sub");
+      model.component("comp1").material("mat_sub").propertyGroup("def").set("density", "rho_sub");
+      model.component("comp1").material("mat_sub").propertyGroup("def").set("heatcapacity", "cp_sub");
+    }
     // ------------------------------------------------------------------ PML
     model.component("comp1").coordSystem().create("pml1", "PML");
     model.component("comp1").coordSystem("pml1").selection().named("sel_pml");
@@ -427,6 +508,7 @@ public class PT_Particle {
     sp.println("% lambda_nm  pol  sig_abs_nm2  sig_sca_nm2  sig_ext_nm2");
     for (double pd : pols) {
       int p = (int) pd;
+      if (sub && p == 3) { log.println("WARN pol 3 (k along x) is not available with a substrate: skipped"); continue; }
       for (double L : lams) {
         model.param().set("pol", String.valueOf(p));
         model.param().set("lam0", L + "[nm]");
@@ -464,7 +546,7 @@ public class PT_Particle {
     model.result().numerical("gev").set("data", "dset_em");
     double[] em = evalSafe(model, new String[]{"P_abs_phys", "sig_abs", "intop_np(Q_np)/intop_np(emw.Qh)", "intop_np(1)"}, new String[]{"W", "nm^2", "1", "nm^3"}, log);
     log.printf(Locale.US, "check: int(Q_np)/int(emw.Qh) = %.6f (must be 1)%n", em[2]);
-    double vAn = 0; for (double[] p : P) vAn += 4.0 / 3 * Math.PI * p[3] * p[3] * p[3];
+    double vAn = 0; for (double[] p : P) vAn += p[4] > 0 ? Math.PI * p[3] * p[3] * p[4] : 4.0 / 3 * Math.PI * p[3] * p[3] * p[3];
     if (shape.equals("rod")) vAn = 4.0 / 3 * Math.PI * a_rod * b_rod * b_rod;
     log.printf(Locale.US, "check: particle volume FEM/analytic = %.4f (selection of the metal, must be ~1)%n", em[3] / vAn);
     String[] dx = {"intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2)", "intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2)"};

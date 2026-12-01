@@ -1,0 +1,29 @@
+cfg: {tag=dimer_g02_gap_cF, shape=cluster, cluster_file=clusters/dimer_g02.txt, lams=590,600,610, pols=1, lam_heat=530, pol_heat=1, n_m=1.33, k_med=0.6, rho_med=997, cp_med=4180, I_phys_Wcm2=1e5, R_th_factor=100, h_np=3.85, h_surf=2.564, el_per_lambda=8, hgrad=1.4, h_gap=0.513}
+N = 2 particles, R_ext = 41.00 nm, h_np = 3.85 nm
+gap ball 0: centre (0.00, 0.00, 0.00) nm, r = 10.49 nm, gap = 2.00 nm
+Gap refinement: 1 gaps <= 10.0 nm meshed with h_gap = 0.513 nm
+Domains: 9
+Selection sel_np: [5, 6, 8, 9]
+Selection sel_inner: [3, 4, 5, 6, 7, 8, 9]
+Selection sel_pml: [2]
+Selection sel_med_in: [3, 4, 7]
+Selection sel_sca: [13, 14, 15, 16, 43, 44, 50, 53]
+Selection sel_ext: [1, 2, 3, 4, 37, 38, 47, 56]
+Selection sel_gap: [6, 7, 8]
+Mesh elements: 877544
+solver sol1/s1/dDef: Direct
+solver sol1/s1/aDef: Advanced (active)
+solver sol1/s1/p1: Parametric (active)
+solver sol1/s1/fc1: FullyCoupled (active)
+solver sol1/s1/i1: Iterative (active)
+solver sol1: iterative i1 capped at 1000 iterations
+lam 590.0 pol 1: sig_abs 1.3678e+04 sig_sca 3.4615e+03 nm^2 (586 s)
+lam 600.0 pol 1: sig_abs 1.8603e+04 sig_sca 6.3373e+03 nm^2 (621 s)
+lam 610.0 pol 1: sig_abs 1.4851e+04 sig_sca 6.4422e+03 nm^2 (596 s)
+solver sol2: iterative i1 capped at 1000 iterations
+check: int(Q_np)/int(emw.Qh) = 1.000000 (must be 1)
+check: particle volume FEM/analytic = 1.0000 (selection of the metal, must be ~1)
+diag intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2) = 0.810668
+diag intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2) = 0.810668
+check: heat source seen by the thermal study = 5.798724e-06 W (EM study: 5.798724e-06 W)
+END

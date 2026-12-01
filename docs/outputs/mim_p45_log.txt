@@ -1,0 +1,69 @@
+cfg: {tag=mim_p45, layers=Au:15, 1.45:100, Au:100, n_sup=1.0, n_sub=1.52, lams=450:5:900, lam_profile=540, theta_deg=45, pol=p, w_cell=50}
+port1 Polarization = UserDefined
+port1 LinearPol = TE
+port1 Eampl = cos(theta), -1*sin(theta), 0
+port1 E0 = cos(theta), -1*sin(theta), 0
+port1 alpha_inc = theta
+port2 Polarization = UserDefined
+port2 LinearPol = TE
+port2 Eampl = cos(theta_t), -1*sin(theta_t), 0
+port2 E0 = cos(theta_t), -1*sin(theta_t), 0
+port2 alpha_inc = theta_t
+port1 property PortName = 1
+port1 property PortExcitation = on
+port1 property Pin = P_in
+port1 property Thetap = 0
+port1 property Pdep = 1[W/m]
+port1 property SpecifyDepositedPower = 0
+port1 property PortSlit = 0
+port1 property SlitType = DomainBacked
+port1 property PortOrientation = ForwardPort
+port1 property TogglePowerFlowDirection = 0
+port1 property numericTEM = 0
+port1 property Zref = 50[ohm]
+port1 property Polarization = UserDefined
+port1 property LinearPol = TE
+port1 property CircularPol = lhcp
+port1 property InputType = E
+port1 property etaTM = 0
+port1 property Eampl = cos(theta)
+port1 property Hampl = t1x
+port1 property alpha_inc = theta
+port1 property alpha1_inc = 0
+port1 property alpha2_inc = 0
+port1 property PortType = Periodic
+port1 property PortModeNumber = 1
+port1 property CircularPortModeNumber = 0
+port1 property beta = ewfd.k
+port1 property E0 = cos(theta)
+port1 property H0 = t1x
+port1 property PortFreq = 1[GHz]
+port1 property LambdaPort = 0
+port1 property PortModeType = TE
+port1 property epsilonr = 1
+port1 property PortCoaxialModeType = TEM
+port1 property n_mat = FromAdjacentDomain
+port1 property n = 1
+port1 property DiffractionOrderSpecification = FromCurrentParameters
+port1 property fmax = 0
+port1 property IncludeInAutomaticDiffractionOrderCalculation = 1
+port1 property MaximumFrequency = FromStudy
+port1 property AddDiffractionOrders = 0
+port1 property HiddenAddDiffractionOrders = 0
+port1 property PortOffset = 0
+port1 property constraintType = symmetricConstraint
+port1 property weakConstraints = 0
+port1 property constraintMethod = nodal
+port1 property E_src = userdef
+port1 property E = 0
+port1 property H_src = userdef
+port1 property H = 0
+port1 property StudyStep = 0
+port1 property showPhysicsSymbols = 1
+port1 property pairContrib = fallback
+ewfd components = threecomponent
+layer 0 (Au, 15.0 nm): 10 elements
+layer 1 (1.45, 100.0 nm): 6 elements
+layer 2 (Au, 100.0 nm): 67 elements
+Mesh elements: 492
+END

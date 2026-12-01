@@ -28,10 +28,11 @@ the reference against which every COMSOL result is checked automatically.
 
 | Level | COMSOL template | Independent reference (`ptpipe`) | Verification gate |
 |---|---|---|---|
-| L1 particle | `PT_Particle` (sphere, prolate spheroid/rod, cluster from file; scattered field + PML) | Mie theory; MLWA for spheroids | σ_abs, σ_sca vs Mie (≤ 2 %) |
+| L1 particle | `PT_Particle` (sphere, prolate spheroid/rod, disk, cluster from file; scattered field + PML; optional substrate) | Mie theory; MLWA for spheroids; index-matched substrate = Mie | σ_abs, σ_sca vs Mie (≤ 2 %) |
 | L2 stack / cell | `PT_Multilayer` (unit cell, Floquet + periodic ports) | transfer matrix, s/p, any angle | R, T (≤ 0.01); ∫Q_h vs 1−R−T |
+| L2 metasurface cell | `PT_Cell` (3D periodic cell, sub-diffractive lattice, resonators + films on a substrate, Floquet ports + heat) | transfer matrix without inclusions; energy closure; exact 1D heat ⟨ΔT⟩ = A I h_sub/k_sub | R, T (≤ 0.01); 1−R−T vs ∫Q_h; ⟨ΔT⟩ (≤ 2 %) |
 | L2 cluster | `PT_Particle` (shape = cluster) | coupled dipoles with Mie a₁ polarizability | validity limit vs gap |
-| L3 particle heat | `PT_Particle` (Heat Transfer, same model) | σI/(4πκR); exact prolate spheroid; superposition | ΔT (≤ 2 %) |
+| L3 particle heat | `PT_Particle` (Heat Transfer, same model) | σI/(4πκR); exact prolate spheroid; sphere on an interface P/(2π(κ₁+κ₂)R); superposition | ΔT (≤ 2 %) |
 | L4 device | `PT_Device` (2D axisymmetric, Gaussian beam, on/off, convection + radiation) | axisymmetric finite-volume solver | ΔT(t) (≤ 2 %); energy budget (≤ 1 %) |
 
 ## Use it with an AI agent (recommended)
@@ -168,7 +169,7 @@ https://doi.org/10.20944/preprints202611.2845.v1
 
 **Software**
 G. E. Lio, *ptpipe: an agentic thermoplasmonics pipeline, verified from near field to device temperature*,
-version 1.0.1, Zenodo (2026). https://doi.org/10.5281/zenodo.24466619
+version 1.1.0, Zenodo (2026). https://doi.org/10.5281/zenodo.24466618 (all versions; each release also has its own DOI)
 
 ```bibtex
 @article{Lio2026ptpipe,
@@ -183,10 +184,10 @@ version 1.0.1, Zenodo (2026). https://doi.org/10.5281/zenodo.24466619
 @software{ptpipe,
   author    = {Lio, Giuseppe Emanuele},
   title     = {ptpipe: an agentic thermoplasmonics pipeline, verified from near field to device temperature},
-  version   = {1.0.1},
+  version   = {1.1.0},
   publisher = {Zenodo},
   year      = {2026},
-  doi       = {10.5281/zenodo.24466619},
+  doi       = {10.5281/zenodo.24466618},
   url       = {https://github.com/GiuseppeELio/ptpipe}
 }
 ```

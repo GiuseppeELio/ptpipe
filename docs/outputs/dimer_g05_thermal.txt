@@ -1,0 +1,2 @@
+% lambda_nm pol I_phys_Wcm2 P_abs_W dT_max_K sig_abs_nm2 R_th_m k_med
+  530.00   1   1.0000e+05   6.582671e-06   3.076938e+01   6.582671e+03   4.7468e-05   0.6000

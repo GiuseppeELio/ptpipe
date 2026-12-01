@@ -20,13 +20,14 @@ template_of() {   # case -> template, from the keys of its case file (any case n
   [ -f "$f" ] || { echo ""; return; }
   if grep -qE '^[[:space:]]*template[[:space:]]*=' "$f"; then
     grep -E '^[[:space:]]*template[[:space:]]*=' "$f" | head -1 | sed -E 's/^[^=]*=[[:space:]]*([A-Za-z_]+).*/\1/'
+  elif grep -qE '^[[:space:]]*(inclusions|px)[[:space:]]*=' "$f"; then echo PT_Cell
   elif grep -qE '^[[:space:]]*(shape|cluster_file|R_np)[[:space:]]*=' "$f"; then echo PT_Particle
   elif grep -qE '^[[:space:]]*layers[[:space:]]*=' "$f"; then echo PT_Multilayer
   elif grep -qE '^[[:space:]]*A_abs[[:space:]]*=' "$f"; then echo PT_Device
   else echo ""; fi
 }
 cfg_of() {
-  case "$1" in PT_Particle) echo particle.cfg ;; PT_Multilayer) echo multilayer.cfg ;; PT_Device) echo device.cfg ;; esac
+  case "$1" in PT_Particle) echo particle.cfg ;; PT_Multilayer) echo multilayer.cfg ;; PT_Device) echo device.cfg ;; PT_Cell) echo cell.cfg ;; esac
 }
 
 NP=""

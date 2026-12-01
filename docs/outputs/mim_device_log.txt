@@ -1,0 +1,15 @@
+cfg: {tag=mim_device, A_abs=0.8837, P_inc_W=0.2, w0_mm=0.5, t_on=2, t_off=122, t_stop=242, dt_out=0.1, dt_smooth=0.05, Rd_mm=12.5, d_sub_mm=1.0, k_sub=1.38, rho_sub=2203, cp_sub=703, d_st_nm=215, k_st=168.6, rho_st=11348, cp_st=181, h_top=10, h_bot=10, h_edge=10, emis=0.9, n_st=2, n_sub=40, n_r=250}
+Selection sel_st: [2]
+Selection sel_sub: [1]
+Selection sel_top: [5]
+Selection sel_bot: [2]
+Selection sel_edge: [6, 7]
+Selection sel_ax_st: [3]
+Selection sel_ax_sub: [1]
+Selection sel_int: [4]
+Selection pt_top_s: [3]
+Selection pt_bot_s: [1]
+Mesh elements: 10500
+T map exported at output level 1220
+solution data cleared before saving (keep_solution = true to keep it)
+END

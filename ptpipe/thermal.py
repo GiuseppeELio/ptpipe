@@ -286,6 +286,20 @@ def dT_sphere_kapitza(P_abs, R, k_med, G, R_th=np.inf):
     return P_abs / (4 * np.pi * k_med * R) * (1 - R / R_th) + P_abs / (4 * np.pi * R ** 2 * G)
 
 
+def dT_sphere_interface(P_abs, R, k1, k2, R_th=np.inf):
+    """Exact steady rise of an isothermal sphere centred on the plane interface between two media (k1, k2), with
+    T = T0 on a concentric sphere R_th: the radial solution T ~ 1/r satisfies continuity of T and of the normal flux
+    on the interface (the flux is tangent to it), so dT = P / (2 pi (k1 + k2)) (1/R - 1/R_th). Reference of the
+    substrate option of PT_Particle (substrate_z = 0 with the particle centred at the origin)."""
+    return P_abs / (2 * np.pi * (k1 + k2)) * (1 / R - 1 / R_th)
+
+
+def dT_cell_1d(A, I, h_sub, k_sub):
+    """Laterally averaged rise at the top of a substrate slab (T = T0 at its bottom, adiabatic top) heated by any
+    periodic pattern of sources above it: exact 1D result A I h_sub / k_sub (reference of PT_Cell)."""
+    return A * I * h_sub / k_sub
+
+
 def kapitza_length(k_med, G):
     """l_K = k/G: the interface matters when l_K is not small compared with the particle radius."""
     return k_med / G
