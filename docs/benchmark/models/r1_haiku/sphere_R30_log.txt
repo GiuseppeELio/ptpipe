@@ -1,0 +1,29 @@
+cfg: {tag=sphere_R30, shape=sphere, R_np=30, lams=500:4:580, pols=1, lam_heat=538.5, pol_heat=1, n_m=1.33, k_med=0.6, rho_med=997, cp_med=4180, I_phys_Wcm2=1000, el_per_lambda=8, R_th_factor=100}
+N = 1 particles, R_ext = 30.00 nm, h_np = 7.50 nm
+Domains: 5
+Selection sel_np: [5]
+Selection sel_inner: [3, 4, 5]
+Selection sel_pml: [2]
+Selection sel_med_in: [3, 4]
+Selection sel_sca: [13, 14, 15, 16, 27, 28, 34, 37]
+Selection sel_ext: [1, 2, 3, 4, 21, 22, 31, 40]
+Mesh elements: 88101
+solver sol1/s1/dDef: Direct
+solver sol1/s1/aDef: Advanced (active)
+solver sol1/s1/p1: Parametric (active)
+solver sol1/s1/fc1: FullyCoupled (active)
+solver sol1/s1/i1: Iterative (active)
+solver sol1: iterative i1 capped at 1000 iterations
+lam 500.0 pol 1: sig_abs 7.4455e+03 sig_sca 9.9095e+02 nm^2 (6 s)
+lam 504.0 pol 1: sig_abs 7.8570e+03 sig_sca 1.1022e+03 nm^2 (5 s)
+lam 508.0 pol 1: sig_abs 8.3332e+03 sig_sca 1.2435e+03 nm^2 (5 s)
+lam 512.0 pol 1: sig_abs 8.8770e+03 sig_sca 1.4210e+03 nm^2 (5 s)
+lam 516.0 pol 1: sig_abs 9.4866e+03 sig_sca 1.6410e+03 nm^2 (5 s)
+lam 520.0 pol 1: sig_abs 1.0151e+04 sig_sca 1.9092e+03 nm^2 (5 s)
+lam 524.0 pol 1: sig_abs 1.0846e+04 sig_sca 2.2288e+03 nm^2 (5 s)
+lam 528.0 pol 1: sig_abs 1.1524e+04 sig_sca 2.5964e+03 nm^2 (5 s)
+lam 532.0 pol 1: sig_abs 1.2107e+04 sig_sca 2.9983e+03 nm^2 (5 s)
+lam 536.0 pol 1: sig_abs 1.2493e+04 sig_sca 3.4048e+03 nm^2 (5 s)
+lam 540.0 pol 1: sig_abs 1.2568e+04 sig_sca 3.7707e+03 nm^2 (5 s)
+lam 544.0 pol 1: sig_abs 1.2245e+04 sig_sca 4.0429e+03 nm^2 (5 s)
+lam 548.0 pol 1: sig_abs 1.1511e+04 sig_sca 4.1784e+03 nm^2 (5 s)

@@ -1,0 +1,147 @@
+cfg: {tag=au60_glass, shape=sphere, material=Au, R_np=30, lams=500:5:600, pols=1, lam_heat=538.5, pol_heat=1, n_m=1.33, k_med=0.6, rho_med=997, cp_med=4180, I_phys_Wcm2=1e3, R_th_factor=100, substrate_n=1.52, k_sub=1.38, rho_sub=2203, cp_sub=703, substrate_gap=0.5, G_K=1e8, h_np=7.5, h_surf=5.0, el_per_lambda=8, hgrad=1.4}
+Substrate: n = 1.52 below z_s = -30.500 nm (lowest particle point -30.000 nm), k = 1.38 W/m/K
+Substrate: sigma_sca from the integration sphere is approximate (the sphere crosses the interface); sigma_abs and the temperatures are not affected
+N = 1 particles, R_ext = 30.00 nm, h_np = 7.50 nm
+Domains: 9
+Selection sel_sub: [2, 4, 6, 9]
+Selection sel_np: [8]
+Selection sel_inner: [5, 6, 7, 8, 9]
+Selection sel_pml: [3, 4]
+Selection sel_med_in: [5, 6, 7, 9]
+Selection sel_sca: [22, 23, 24, 25, 30, 32, 42, 43, 46, 50, 53, 57]
+Selection sel_ext: [1, 2, 3, 5, 6, 7, 33, 34, 35, 47, 56, 60]
+Selection sel_if: [26, 27, 28, 29, 44, 45, 51, 52]
+Kapitza ThinLayer: set LayerType = Resistive
+Kapitza ThinLayer: set ThermalResistanceType = LayerProperties
+Kapitza ThinLayer: set ds = d_K
+Kapitza ThinLayer: set ks_mat = userdef
+Kapitza ThinLayer: set rhos_mat = userdef
+Kapitza ThinLayer: set rhos = 1000
+Kapitza ThinLayer: set Cp_s_mat = userdef
+Kapitza ThinLayer: set Cp_s = 1000
+Kapitza: ks set as tensor
+kap property LayerType = Resistive
+kap property ThermalResistanceType = LayerProperties
+kap property R_s = 0
+kap property MultipleLayersStructure = 0
+kap property ds = d_K
+kap property NumberOfLayers = 1
+kap property ds1 = 5e-3[m]
+kap property ds2 = 5e-3[m]
+kap property ds3 = 5e-3[m]
+kap property ds4 = 5e-3[m]
+kap property ds5 = 5e-3[m]
+kap property ks_mat = userdef
+kap property ks = G_K*d_K
+kap property rhos_mat = userdef
+kap property rhos = 1000
+kap property Cp_s_mat = userdef
+kap property Cp_s = 1000
+kap property ks1_mat = from_mat
+kap property ks1 = 0
+kap property ks2_mat = from_mat
+kap property ks2 = 0
+kap property ks3_mat = from_mat
+kap property ks3 = 0
+kap property ks4_mat = from_mat
+kap property ks4 = 0
+kap property ks5_mat = from_mat
+kap property ks5 = 0
+kap property SolidMaterial1 = dommat
+kap property SolidMaterial2 = dommat
+kap property SolidMaterial3 = dommat
+kap property SolidMaterial4 = dommat
+kap property SolidMaterial5 = dommat
+kap property rhos1_mat = from_mat
+kap property rhos1 = 0
+kap property Cp_s1_mat = from_mat
+kap property Cp_s1 = 0
+kap property rhos2_mat = from_mat
+kap property rhos2 = 0
+kap property Cp_s2_mat = from_mat
+kap property Cp_s2 = 0
+kap property rhos3_mat = from_mat
+kap property rhos3 = 0
+kap property Cp_s3_mat = from_mat
+kap property Cp_s3 = 0
+kap property rhos4_mat = from_mat
+kap property rhos4 = 0
+kap property Cp_s4_mat = from_mat
+kap property Cp_s4 = 0
+kap property rhos5_mat = from_mat
+kap property rhos5 = 0
+kap property Cp_s5_mat = from_mat
+kap property Cp_s5 = 0
+kap property pref_src = userdef
+kap property pref = 1[atm]
+kap property minput_strainreferencetemperature_src = fromCommonDef
+kap property minput_strainreferencetemperature = 293.15[K]
+kap property editModelInputs = 0
+kap property Nel = 2
+kap property coordinateSystem = GlobalSystem
+kap property minput_temperature_src = userdef
+kap property minput_temperature = 293.15[K]
+kap property minput_pressure_src = userdef
+kap property minput_pressure = 1[atm]
+kap property minput_electricfield_src = userdef
+kap property minput_electricfield = 0
+kap property minput_magneticfield_src = userdef
+kap property minput_magneticfield = 0
+kap property minput_magneticfluxdensity_src = userdef
+kap property minput_magneticfluxdensity = 0
+kap property minput_velocity_src = userdef
+kap property minput_velocity = 0
+kap property minput_frequency_src = userdef
+kap property minput_frequency = root.freq
+kap property minput_stress_src = userdef
+kap property minput_stress = 0
+kap property minput_effectiveplasticstrain_src = userdef
+kap property minput_effectiveplasticstrain = 0
+kap property minput_concentration_src = userdef
+kap property minput_concentration = 0
+kap property minput_numberdensity_src = userdef
+kap property minput_numberdensity = 0
+kap property minput_relativehumidity_src = userdef
+kap property minput_relativehumidity = 0
+kap property minput_currentdensity_src = userdef
+kap property minput_currentdensity = 0
+kap property minput_shiftedmagneticfield_src = userdef
+kap property minput_shiftedmagneticfield = 0
+kap property StudyStep = 0
+kap property showPhysicsSymbols = 1
+kap property pairContrib = fallback
+Mesh elements: 600306
+solver sol1/s1/dDef: Direct
+solver sol1/s1/aDef: Advanced (active)
+solver sol1/s1/p1: Parametric (active)
+solver sol1/s1/fc1: FullyCoupled (active)
+solver sol1/s1/i1: Iterative (active)
+solver sol1: iterative i1 capped at 1000 iterations
+lam 500.0 pol 1: sig_abs 6.9683e+03 sig_sca 9.3814e+02 nm^2 (12 s)
+lam 505.0 pol 1: sig_abs 7.4372e+03 sig_sca 1.0707e+03 nm^2 (11 s)
+lam 510.0 pol 1: sig_abs 8.0010e+03 sig_sca 1.2493e+03 nm^2 (11 s)
+lam 515.0 pol 1: sig_abs 8.6645e+03 sig_sca 1.4859e+03 nm^2 (11 s)
+lam 520.0 pol 1: sig_abs 9.4209e+03 sig_sca 1.7929e+03 nm^2 (11 s)
+lam 525.0 pol 1: sig_abs 1.0238e+04 sig_sca 2.1799e+03 nm^2 (11 s)
+lam 530.0 pol 1: sig_abs 1.1041e+04 sig_sca 2.6449e+03 nm^2 (11 s)
+lam 535.0 pol 1: sig_abs 1.1688e+04 sig_sca 3.1603e+03 nm^2 (11 s)
+lam 540.0 pol 1: sig_abs 1.1980e+04 sig_sca 3.6598e+03 nm^2 (12 s)
+lam 545.0 pol 1: sig_abs 1.1722e+04 sig_sca 4.0432e+03 nm^2 (11 s)
+lam 550.0 pol 1: sig_abs 1.0849e+04 sig_sca 4.2172e+03 nm^2 (12 s)
+lam 555.0 pol 1: sig_abs 9.4991e+03 sig_sca 4.1497e+03 nm^2 (12 s)
+lam 560.0 pol 1: sig_abs 7.9422e+03 sig_sca 3.8866e+03 nm^2 (11 s)
+lam 565.0 pol 1: sig_abs 6.4332e+03 sig_sca 3.5135e+03 nm^2 (11 s)
+lam 570.0 pol 1: sig_abs 5.1205e+03 sig_sca 3.1087e+03 nm^2 (11 s)
+lam 575.0 pol 1: sig_abs 4.0503e+03 sig_sca 2.7218e+03 nm^2 (12 s)
+lam 580.0 pol 1: sig_abs 3.2084e+03 sig_sca 2.3761e+03 nm^2 (11 s)
+lam 585.0 pol 1: sig_abs 2.5571e+03 sig_sca 2.0776e+03 nm^2 (11 s)
+lam 590.0 pol 1: sig_abs 2.0560e+03 sig_sca 1.8243e+03 nm^2 (12 s)
+lam 595.0 pol 1: sig_abs 1.6699e+03 sig_sca 1.6107e+03 nm^2 (11 s)
+lam 600.0 pol 1: sig_abs 1.3707e+03 sig_sca 1.4305e+03 nm^2 (12 s)
+solver sol2: iterative i1 capped at 1000 iterations
+check: int(Q_np)/int(emw.Qh) = 1.000000 (must be 1)
+check: particle volume FEM/analytic = 1.0000 (selection of the metal, must be ~1)
+diag intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2) = 1.137184
+diag intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2) = 1.137184
+check: heat source seen by the thermal study = 1.194252e-07 W (EM study: 1.194252e-07 W)
+END

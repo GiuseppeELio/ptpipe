@@ -158,9 +158,20 @@ The script writes the repository path into the templates, compiles once per temp
 `configs/<case>.cfg` to the active configuration and runs `comsol batch`. Per case it writes
 `results/<case>_log.txt` (your first diagnostic: selections, mesh, WARN lines, checks) and
 `results/<case>_batch.log` (the COMSOL log: look for `Error`).
+`results/<case>.mph.status` may read `Error` even after a complete run: a run is complete when
+`results/<case>_log.txt` ends with `END` and its `check:` lines are satisfied.
 
 If you cannot execute commands on the machine where COMSOL is installed, give the user the exact
 command, then read the outputs when they tell you it has finished.
+
+Commands you give the user must run as pasted:
+- Python: in this file `python` stands for the interpreter of the user's machine. On macOS it is
+  usually `python3` (`python` often does not exist). If you can run commands there, check with
+  `command -v python3 python`; otherwise write `python3` for macOS and ask only if unsure.
+- No comment lines and no trailing comments: macOS zsh does not ignore `#` in interactive shells.
+- Give the commands in the order they must run, from the repository root unless stated.
+- If a command fails, read the error before anything else: an interpreter or path error is not a
+  physics problem; fix the command and rerun the same step.
 
 Typical times on a desktop (Apple M4, 16 GB): single particle ~10-20 s per wavelength; stack
 < 1 s per wavelength; device ~2 min; a 12-particle cluster ~35 s per wavelength. For any
@@ -240,7 +251,7 @@ Give a short report with:
 - Leave a few seconds between `compile` and `batch` (slow external disks).
 - Mapped meshes: uniform `Distribution` features work reliably. Predefined distributions with
   `elemratio` produced reversed grading.
-- On macOS zsh a `# comment` after a command is passed as arguments: never add comments to commands you give the user.
+- On macOS zsh `#` is not a comment in interactive shells: never add comment lines or trailing comments to commands you give the user (see Section 6).
 - Give `bash run_validation.sh ...` rather than `./run_validation.sh`: copying files (e.g. through sync tools) can drop the executable bit.
 
 ## Extending

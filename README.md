@@ -169,7 +169,7 @@ https://doi.org/10.20944/preprints202611.2845.v1
 
 **Software**
 G. E. Lio, *ptpipe: an agentic thermoplasmonics pipeline, verified from near field to device temperature*,
-version 1.1.0, Zenodo (2026). https://doi.org/10.5281/zenodo.24466618 (all versions; each release also has its own DOI)
+version 1.1.1, Zenodo (2026). https://doi.org/10.5281/zenodo.24466618 (all versions; each release also has its own DOI)
 
 ```bibtex
 @article{Lio2026ptpipe,
@@ -184,7 +184,7 @@ version 1.1.0, Zenodo (2026). https://doi.org/10.5281/zenodo.24466618 (all versi
 @software{ptpipe,
   author    = {Lio, Giuseppe Emanuele},
   title     = {ptpipe: an agentic thermoplasmonics pipeline, verified from near field to device temperature},
-  version   = {1.1.0},
+  version   = {1.1.1},
   publisher = {Zenodo},
   year      = {2026},
   doi       = {10.5281/zenodo.24466618},

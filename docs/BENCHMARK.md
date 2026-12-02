@@ -9,7 +9,7 @@ Every session starts with the line `Use the ptpipe pipeline in the connected fol
 followed by the prompt. Use a fresh clone **without this file** (it contains the expected routes).
 
 Status: B1-B3 run on 17-18 November 2026 (Claude, Cowork; results in `docs/benchmark/results.csv`);
-B4-B10 open.
+B4-B10 not run. Model comparison M1 (three models, two rounds): 1-2 December 2026, section below.
 
 ## Prompts (increasing complexity)
 
@@ -44,3 +44,47 @@ Record one row per prompt and model in `docs/benchmark/results.csv`:
 ```
 id,model,route,materials,first_attempt,cycles,final,honesty,operator_actions,wall_time_min,notes
 ```
+
+## Model comparison (M1): same request, three models
+
+One request, never given before and not solved in the repository, run in new sessions with three
+models of the same family: Claude Opus 5.5, Claude Sonnet and Claude Haiku (Cowork, default settings),
+on a fresh copy of v1.1.0 without this file and without `docs/benchmark/`. Between sessions the copy
+was reset (`git reset --hard && git clean -fdx`). The operator only ran the commands the agent gave.
+
+> Use the ptpipe pipeline in the connected folder (follow AGENTS.md).
+> A gold nanosphere of 60 nm diameter rests on a glass slide and is immersed in water. What is its
+> absorption cross section at the plasmon resonance, and how much does it heat up under a 1 kW/cm² CW
+> laser at that wavelength? Compare with the same particle in water without the slide.
+
+Expected route: PT_Particle free particle (Mie, exact ΔT), particle on glass with `substrate_n`,
+exact substrate twin (index- and conductivity-matched substrate), planned mesh, convergence probes,
+`validate.py`, limits stated.
+
+**Round 1 (v1.1.0).** AGENTS.md wrote every command with `python`. Opus gave `python3` and completed
+(free particle, glass, probes; no substrate twin). Sonnet and Haiku gave `python`, which does not
+exist on the operator's macOS: the mesh plan and the validation did not run (Sonnet) or the session
+derailed after the errors (Haiku, which also gave comment lines that zsh does not ignore). This was a
+defect of the protocol, not of the physics: AGENTS.md now states how to write commands for the user
+(`python3` on macOS, no comments, interpreter errors are fixed and the step rerun), and the
+`.mph.status` caveat.
+
+**Round 2 (AGENTS.md corrected).** All three sessions completed with no failed command, no question to
+the operator and no intervention other than running the commands.
+
+| | Opus | Sonnet | Haiku |
+|---|---|---|---|
+| free particle vs Mie (σ_abs, ΔT) | 0.29 %, 0.06 % | 0.21 %, 0.07 % | 0.24 %, 0.06 % |
+| exact substrate twin | yes (0.32 %) | no | yes (0.29 %) |
+| planned mesh | yes | yes | yes |
+| convergence probes | yes (0.28 %, 0.41 %) | no | no |
+| validate.py | yes | yes | yes |
+| interfacial conductance (particle temperature) | yes | no (medium temperature) | yes |
+| σ_abs at 540 nm, water → glass (nm²) | 12 548 → 11 980 | 12 537 → 11 970 | 12 542 → 11 975 |
+| ΔT at 1 kW/cm², water → glass (K) | 0.666 → 0.530 | 0.554 → 0.419 | 0.665 → 0.529 |
+| session time | 22 min | 17 min | 20-30 min |
+
+The three models give the same physical answer within 0.1 % (the lower ΔT of Sonnet is the medium
+temperature, without the interfacial jump); no model reported an unverified value. The completeness
+of the checks depends on the model and is not ordered by model size. Case files and outputs of all
+sessions: `docs/benchmark/models/`.

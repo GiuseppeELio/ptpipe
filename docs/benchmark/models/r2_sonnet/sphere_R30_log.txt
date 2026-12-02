@@ -1,0 +1,41 @@
+cfg: {tag=sphere_R30, shape=sphere, R_np=30, lams=480:10:650, pols=1, lam_heat=540, pol_heat=1, n_m=1.33, k_med=0.6, rho_med=997, cp_med=4180, I_phys_Wcm2=1e3, R_th_factor=100, h_np=7.5, h_surf=5.0, el_per_lambda=8, hgrad=1.4}
+N = 1 particles, R_ext = 30.00 nm, h_np = 7.50 nm
+Domains: 5
+Selection sel_np: [5]
+Selection sel_inner: [3, 4, 5]
+Selection sel_pml: [2]
+Selection sel_med_in: [3, 4]
+Selection sel_sca: [13, 14, 15, 16, 27, 28, 34, 37]
+Selection sel_ext: [1, 2, 3, 4, 21, 22, 31, 40]
+Mesh elements: 121932
+solver sol1/s1/dDef: Direct
+solver sol1/s1/aDef: Advanced (active)
+solver sol1/s1/p1: Parametric (active)
+solver sol1/s1/fc1: FullyCoupled (active)
+solver sol1/s1/i1: Iterative (active)
+solver sol1: iterative i1 capped at 1000 iterations
+lam 480.0 pol 1: sig_abs 6.1584e+03 sig_sca 7.3486e+02 nm^2 (8 s)
+lam 490.0 pol 1: sig_abs 6.6596e+03 sig_sca 8.1605e+02 nm^2 (8 s)
+lam 500.0 pol 1: sig_abs 7.4406e+03 sig_sca 9.9577e+02 nm^2 (8 s)
+lam 510.0 pol 1: sig_abs 8.5899e+03 sig_sca 1.3341e+03 nm^2 (8 s)
+lam 520.0 pol 1: sig_abs 1.0141e+04 sig_sca 1.9189e+03 nm^2 (8 s)
+lam 530.0 pol 1: sig_abs 1.1814e+04 sig_sca 2.8077e+03 nm^2 (8 s)
+lam 540.0 pol 1: sig_abs 1.2537e+04 sig_sca 3.7859e+03 nm^2 (8 s)
+lam 550.0 pol 1: sig_abs 1.0975e+04 sig_sca 4.2030e+03 nm^2 (8 s)
+lam 560.0 pol 1: sig_abs 7.8406e+03 sig_sca 3.7718e+03 nm^2 (8 s)
+lam 570.0 pol 1: sig_abs 5.0225e+03 sig_sca 2.9930e+03 nm^2 (8 s)
+lam 580.0 pol 1: sig_abs 3.1591e+03 sig_sca 2.2943e+03 nm^2 (8 s)
+lam 590.0 pol 1: sig_abs 2.0389e+03 sig_sca 1.7730e+03 nm^2 (8 s)
+lam 600.0 pol 1: sig_abs 1.3693e+03 sig_sca 1.4000e+03 nm^2 (8 s)
+lam 610.0 pol 1: sig_abs 9.5863e+02 sig_sca 1.1313e+03 nm^2 (8 s)
+lam 620.0 pol 1: sig_abs 6.9777e+02 sig_sca 9.3346e+02 nm^2 (8 s)
+lam 630.0 pol 1: sig_abs 5.2615e+02 sig_sca 7.8414e+02 nm^2 (8 s)
+lam 640.0 pol 1: sig_abs 4.0948e+02 sig_sca 6.6870e+02 nm^2 (8 s)
+lam 650.0 pol 1: sig_abs 3.2775e+02 sig_sca 5.7752e+02 nm^2 (8 s)
+solver sol2: iterative i1 capped at 1000 iterations
+check: int(Q_np)/int(emw.Qh) = 1.000000 (must be 1)
+check: particle volume FEM/analytic = 1.0000 (selection of the metal, must be ~1)
+diag intop_np(abs(Ex)^2)/intop_np(abs(emw.Ex)^2) = 1.212856
+diag intop_np(abs(emw.relEx)^2)/intop_np(abs(emw.Ex)^2) = 1.212856
+check: heat source seen by the thermal study = 1.253687e-07 W (EM study: 1.253687e-07 W)
+END
