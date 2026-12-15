@@ -25,7 +25,10 @@ preferred-citation:
     - family-names: Lio
       given-names: Giuseppe Emanuele
       affiliation: "Department of Physics E. Fermi, University of Pisa"
-  journal: "Preprints"
+  journal: "Photonics"
   year: 2026
-  doi: 10.20944/preprints202611.2845.v1
-  url: "https://www.preprints.org/manuscript/202611.2845"
+  volume: 13
+  issue: 12
+  start: 1179
+  doi: 10.3390/photonics13121179
+  url: "https://www.mdpi.com/2304-6732/13/12/1179"

@@ -1,12 +1,13 @@
 # ptpipe — an agentic thermoplasmonics pipeline, verified from near field to device temperature
 
-[![Preprint](https://img.shields.io/badge/Preprints.org-202611.2845-blue)](https://www.preprints.org/manuscript/202611.2845)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24466619.svg)](https://doi.org/10.5281/zenodo.24466619)
+[![Paper](https://img.shields.io/badge/Photonics-13%2C%201179%20(2026)-blue)](https://doi.org/10.3390/photonics13121179)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24466618.svg)](https://doi.org/10.5281/zenodo.24466618)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Companion code of *Optical-to-Thermal Pipeline for Multifunctional Plasmonic Metasurfaces:
-An AI-Agent Workflow from Multilayers to Three-Dimensional Nanoparticle Clusters*
-([preprint on Preprints.org](https://www.preprints.org/manuscript/202611.2845)).
+An AI-Agent Workflow from Multilayers to Three-Dimensional Nanoparticle Clusters*,
+[*Photonics* **2026**, *13*, 1179](https://doi.org/10.3390/photonics13121179)
+(open access; [preprint on Preprints.org](https://www.preprints.org/manuscript/202611.2845)).
 
 ptpipe is a verified **optical → thermal pipeline** for plasmonic nanoparticles, rods,
 nanoparticle clusters, multilayers and metasurfaces. Full-wave **COMSOL Multiphysics** models
@@ -162,10 +163,10 @@ Templates and cases are published here only after they pass; the Python layer is
 
 If you use ptpipe, please cite the paper and the software release you used.
 
-**Paper (preprint)**
+**Paper**
 G. E. Lio, *Optical-to-Thermal Pipeline for Multifunctional Plasmonic Metasurfaces: An AI-Agent Workflow
-from Multilayers to Three-Dimensional Nanoparticle Clusters*, Preprints 2026, 202611.2845.
-https://doi.org/10.20944/preprints202611.2845.v1
+from Multilayers to Three-Dimensional Nanoparticle Clusters*, Photonics **2026**, 13, 1179.
+https://doi.org/10.3390/photonics13121179
 
 **Software**
 G. E. Lio, *ptpipe: an agentic thermoplasmonics pipeline, verified from near field to device temperature*,
@@ -175,10 +176,13 @@ version 1.1.1, Zenodo (2026). https://doi.org/10.5281/zenodo.24466618 (all versi
 @article{Lio2026ptpipe,
   author  = {Lio, Giuseppe Emanuele},
   title   = {Optical-to-Thermal Pipeline for Multifunctional Plasmonic Metasurfaces: An AI-Agent Workflow from Multilayers to Three-Dimensional Nanoparticle Clusters},
-  journal = {Preprints},
+  journal = {Photonics},
   year    = {2026},
-  pages   = {202611.2845},
-  doi     = {10.20944/preprints202611.2845.v1}
+  volume  = {13},
+  number  = {12},
+  pages   = {1179},
+  doi     = {10.3390/photonics13121179},
+  url     = {https://www.mdpi.com/2304-6732/13/12/1179}
 }
 
 @software{ptpipe,
