@@ -201,3 +201,6 @@ GitHub also offers these references through *Cite this repository* (file `CITATI
 ## License
 
 MIT, see `LICENSE`.
+
+## Acknowledgments
+Financial support from the "Dipartimento di Eccellenza" program (2023-2027), Department of Physics, University of Pisa.
